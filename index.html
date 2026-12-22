@@ -2055,8 +2055,10 @@ import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/f
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
 
 (async function initFirebaseSync() {
+  while (!window.__fujiApp) {
+    await new Promise(function (resolve) { setTimeout(resolve, 50); });
+  }
   var bridge = window.__fujiApp;
-  if (!bridge) return;
 
   try {
     var appId = 'fuji-tokyo-guide';
