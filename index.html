@@ -489,4 +489,862 @@
     padding: 0 20px;
     border-radius: 999px;
     background: linear-gradient(135deg, #0EA5E9, #0284C7);
-    border: 1.5px solid #
+    border: 1.5px solid #38BDF8;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.32);
+  }
+  .hud-map-btn:active { transform: scale(0.98); }
+
+  /* =========================================================
+     第二頁：每日行程（奶油手帳 + 單屏7天 + 極簡時間軸）
+     ========================================================= */
+  .stage-bar-card { padding: 10px 13px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px; }
+  .stage-track { height: 7px; border-radius: 999px; background: var(--milktea); border: 1.5px solid var(--coffee); overflow: hidden; }
+  .stage-fill { height: 100%; background: linear-gradient(90deg, var(--caramel), #D95338); transition: width 0.28s ease; }
+
+  .days-wrap { padding: 6px 0 4px; }
+  .days-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+    width: 100%;
+  }
+  .days-track::before {
+    content: "";
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    top: 17px;
+    height: 2px;
+    background: rgba(59, 40, 30, 0.48);
+    pointer-events: none;
+  }
+  .day-dot-btn {
+    position: relative;
+    z-index: 2;
+    background: transparent;
+    border: 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 64px;
+    padding: 5px 1px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--coffee);
+  }
+  .day-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 2px solid var(--coffee);
+    background: #FFFFFF;
+    pointer-events: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  .day-dot-btn.is-active .day-dot {
+    background: var(--coffee);
+    transform: scale(1.12);
+    box-shadow: 0 0 0 4px rgba(184, 132, 84, 0.45);
+  }
+  .day-date {
+    font-size: 10.8px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 999px;
+    white-space: nowrap;
+    letter-spacing: -0.03em;
+    pointer-events: none;
+  }
+  .day-dot-btn.is-active .day-date { background: var(--coffee); color: #FFFFFF; }
+  .day-week { font-size: 10px; font-weight: 700; color: var(--coffee-soft); white-space: nowrap; pointer-events: none; }
+
+  .stay-banner {
+    position: relative;
+    padding: 12px 14px;
+    background: linear-gradient(90deg, #EFE6DB, #FFFFFF);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .washi-tape {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 68px;
+    height: 15px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(45deg, rgba(184, 132, 84, 0.45), rgba(184, 132, 84, 0.45) 6px, rgba(255, 255, 255, 0.55) 6px, rgba(255, 255, 255, 0.55) 12px);
+    border: 1px solid rgba(59, 40, 30, 0.14);
+    pointer-events: none;
+  }
+  .stay-banner-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    border: 2px solid var(--coffee);
+    background: rgba(184, 132, 84, 0.42);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .search-row { display: flex; gap: 8px; align-items: center; }
+  .count-chip { flex-shrink: 0; padding: 10px 12px; font-size: 12px; font-weight: 900; white-space: nowrap; }
+  .add-quest-btn { width: 100%; min-height: 48px; font-size: 14px; border-radius: 16px; }
+
+  .timeline-list { padding-top: 6px; }
+  .timeline-row { display: flex; align-items: stretch; gap: 10px; }
+  .tl-time {
+    width: 48px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-top: 10px;
+    font-size: 12.5px;
+    font-weight: 900;
+    color: var(--caramel);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-rail { width: 38px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
+  .tl-node {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 2px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    box-shadow: 0 1px 4px rgba(59, 40, 30, 0.22);
+    flex-shrink: 0;
+  }
+  .tl-line { width: 2px; flex: 1; background: rgba(59, 40, 30, 0.16); margin: 4px 0; min-height: 16px; }
+  .tl-body { flex: 1; min-width: 0; padding: 4px 0 22px; }
+  .tl-row-last .tl-body { padding-bottom: 4px; }
+  .tl-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .tl-title { margin: 0; font-size: 15px; font-weight: 900; line-height: 1.38; color: var(--coffee); word-break: break-word; }
+  .tl-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+  .tl-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+    color: var(--coffee-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tl-icon-btn:active { background: var(--milktea); }
+  .tl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 7px; }
+  /* 四色 Google 地圖圓形圖標按鈕 */
+  .tl-map-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1.5px solid rgba(59, 40, 30, 0.22);
+    background: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(59, 40, 30, 0.12);
+  }
+  .tl-transit { font-size: 11px; font-weight: 700; color: var(--coffee-soft); }
+  .tl-note { margin: 6px 0 0; font-size: 12px; color: var(--coffee-soft); }
+
+  /* =========================================================
+     第三頁：行李準備（活力暖橘 #F97316 / #EA580C + 上方直接選成員）
+     ========================================================= */
+  .pk-card {
+    background: #FFFFFF;
+    border: 2px solid #EA580C;
+    border-radius: 18px;
+    box-shadow: 3px 3px 0px #C2410C;
+    padding: 13px;
+  }
+  .pk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 2px solid #C2410C;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    color: #FFFFFF;
+    font-weight: 800;
+    box-shadow: 2px 2px 0px #9A3412;
+  }
+  .pk-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px #9A3412; }
+  .pk-btn-outline {
+    background: #FFFFFF;
+    color: #C2410C;
+    border-color: #EA580C;
+    box-shadow: 2px 2px 0px #FED7AA;
+  }
+  .pk-input {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: #FFFFFF;
+    border: 2px solid #FDBA74;
+    border-radius: 12px;
+    padding: 9px 11px;
+    font-size: 14px;
+    color: #431407;
+    font-weight: 600;
+  }
+  .pk-input:focus { outline: none; border-color: var(--orange-dark); }
+  .progress-bar-track {
+    height: 16px;
+    border-radius: 999px;
+    border: 2px solid #C2410C;
+    background: var(--orange-soft);
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: repeating-linear-gradient(
+      -45deg,
+      #F97316,
+      #F97316 10px,
+      #EA580C 10px,
+      #EA580C 20px
+    );
+    background-size: 28px 28px;
+    animation: stripeMove 1.2s linear infinite;
+    transition: width 0.28s ease;
+  }
+  @keyframes stripeMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 28px 0; }
+  }
+  .ready-banner {
+    background: linear-gradient(90deg, #FFEDD5, #FEF3C7);
+    border: 2px solid var(--orange-dark);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 900;
+    color: #9A3412;
+    text-align: center;
+  }
+  .filter-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .filter-scroll::-webkit-scrollbar { display: none; }
+  .filter-chip {
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 4px 13px;
+    border-radius: 999px;
+    border: 2px solid var(--coffee);
+    background: #FFFFFF;
+    color: var(--coffee);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .filter-chip.is-active { background: var(--coffee); color: #FFFFFF; }
+  body[data-active-tab="packing"] .filter-chip { border-color: #EA580C; color: #9A3412; }
+  body[data-active-tab="packing"] .filter-chip.is-active { background: var(--orange-dark); color: #FFFFFF; border-color: #C2410C; }
+  body[data-active-tab="spots"] .filter-chip { border-color: rgba(38, 32, 27, 0.25); background: rgba(255, 255, 255, 0.85); color: #26201B; }
+  body[data-active-tab="spots"] .filter-chip.is-active { background: #26201B; color: #FFFFFF; border-color: #26201B; }
+
+  .pk-item-name { font-size: 14.5px; font-weight: 900; color: #431407; word-break: break-word; }
+  .pk-cat-tag {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #FFEDD5;
+    color: #C2410C;
+  }
+  .pk-member-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .pk-member-tab {
+    min-height: 36px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 2px solid #FDBA74;
+    background: #FFFFFF;
+    color: #9A3412;
+    font-size: 12px;
+    font-weight: 800;
+    transition: all 0.15s ease;
+  }
+  .pk-member-tab.is-active {
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    border-color: #C2410C;
+    color: #FFFFFF;
+    box-shadow: 2px 2px 0px #9A3412;
+  }
+  .pk-item-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pk-check-btn {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 2px solid #EA580C;
+    background: #FFF7ED;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pk-check-btn.is-done {
+    background: var(--orange);
+    border-color: #C2410C;
+    box-shadow: 0 2px 6px rgba(249, 115, 22, 0.35);
+  }
+
+  /* =========================================================
+     第四頁：必買必吃（柔霧透明 Marimekko × GD 花花毛玻璃卡片）
+     ========================================================= */
+  .mb-header-bar {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(38, 32, 27, 0.18);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mb-card {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(38, 32, 27, 0.18);
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(38, 32, 27, 0.06);
+    overflow: hidden;
+  }
+  .mb-main { display: flex; gap: 12px; padding: 13px; }
+  .mb-thumb-btn {
+    position: relative;
+    width: 82px;
+    height: 82px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1.5px solid rgba(38, 32, 27, 0.25);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+  .mb-thumb-btn img, .mb-thumb-btn svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .mb-zoom-badge {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(38, 32, 27, 0.3);
+    background: rgba(255, 255, 255, 0.94);
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mb-info { flex: 1; min-width: 0; }
+  .mb-title-row { display: flex; align-items: flex-start; gap: 7px; }
+  .rank-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .rank-1 { background: #E84A3A; color: #FFFFFF; }
+  .rank-2 { background: #2B8A7E; color: #FFFFFF; }
+  .rank-3 { background: #B88454; color: #FFFFFF; }
+  .rank-other { background: #EDE6DA; color: #26201B; }
+  .mb-name { margin: 0; font-size: 15px; font-weight: 900; line-height: 1.32; color: #26201B; word-break: break-word; }
+  .mb-name.is-done { text-decoration: line-through; opacity: 0.55; }
+  .mb-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .mb-tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(239, 230, 219, 0.9); color: #3B281E; }
+  .mb-tag-x { background: #E6ECF2; }
+  .mb-tag-guide { background: #F8E5D4; }
+  .mb-rec-count { margin-top: 6px; font-size: 11px; font-weight: 900; color: #C4452B; }
+  .mb-price {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    border: 1px solid #E8C5A5;
+    background: #FDF1E5;
+    color: #8A4B22;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .mb-loc { margin: 6px 0 0; font-size: 11px; color: #574B42; }
+  .mb-sum { margin: 5px 0 0; font-size: 12px; color: #26201B; }
+  .mb-source-toggle {
+    width: 100%;
+    min-height: 42px;
+    border: 0;
+    border-top: 1px solid rgba(38, 32, 27, 0.1);
+    background: rgba(255, 252, 247, 0.7);
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 800;
+    color: #574B42;
+  }
+  .mb-source-body {
+    border-top: 1px dashed rgba(38, 32, 27, 0.16);
+    background: rgba(255, 252, 247, 0.65);
+    padding: 12px;
+  }
+  .src-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1px solid rgba(38, 32, 27, 0.14);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  /* 彈跳視窗 */
+  .modal-center { align-items: center; justify-content: center; padding: 16px; }
+  .modal-bottom { align-items: flex-end; justify-content: center; padding: 0; }
+  .modal-sheet {
+    width: 100%;
+    max-width: 460px;
+    max-height: 92vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    background: var(--paper);
+    color: var(--coffee);
+    border: 2px solid var(--coffee);
+    border-radius: 24px 24px 0 0;
+    padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 0px #3B281E;
+  }
+  .modal-box {
+    width: 100%;
+    max-width: 340px;
+    background: var(--paper);
+    color: var(--coffee);
+    border: 2px solid var(--coffee);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 3px 4px 0px #3B281E;
+  }
+  .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .close-btn { width: 38px; height: 38px; border-radius: 999px; flex-shrink: 0; font-size: 14px; padding: 0; }
+
+  /* RPG 關卡任務卡 */
+  .quest-badge {
+    display: inline-block;
+    transform: rotate(-2deg);
+    background: var(--terracotta);
+    color: #FFFFFF;
+    border: 2px solid var(--coffee);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    box-shadow: 1px 1px 0px #3B281E;
+  }
+  .field-label { display: block; font-size: 12px; font-weight: 900; color: var(--coffee); margin-bottom: 6px; }
+  .quick-chip-row { display: flex; gap: 6px; overflow-x: auto; padding-top: 7px; scrollbar-width: none; }
+  .quick-chip-row::-webkit-scrollbar { display: none; }
+  .quick-chip {
+    flex-shrink: 0;
+    min-height: 32px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--coffee);
+    background: #FFFFFF;
+    color: var(--coffee);
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .quick-chip.is-active { background: var(--coffee); color: #FFFFFF; }
+  .loadout-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .loadout-btn {
+    position: relative;
+    min-height: 60px;
+    border: 2px solid var(--coffee);
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: var(--coffee);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .loadout-btn.is-selected {
+    background: var(--coffee);
+    color: var(--paper);
+    border-color: var(--caramel);
+    box-shadow: 2px 2px 0px var(--caramel);
+  }
+  .loadout-chk { display: none; position: absolute; top: 3px; right: 6px; font-size: 10px; color: var(--caramel); }
+  .loadout-btn.is-selected .loadout-chk { display: block; }
+
+  /* 現場採買／點餐大字卡 */
+  .lb-img-box {
+    width: 100%;
+    max-width: 240px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    border: 2px solid #26201B;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+  .lb-img-box img, .lb-img-box svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .clerk-card {
+    background: #26201B;
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 13px;
+    text-align: center;
+  }
+
+  #toast {
+    position: fixed;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    left: 50%;
+    z-index: 200;
+    transform: translate(-50%, 14px);
+    opacity: 0;
+    pointer-events: none !important;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    background: #1E1B18;
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  #toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+  .empty-state {
+    text-align: center;
+    padding: 30px 16px;
+    border: 2px dashed rgba(59, 40, 30, 0.24);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.65);
+  }
+  @media (min-width: 640px) {
+    .modal-bottom { align-items: center; padding: 16px; }
+    .modal-sheet { border-radius: 22px; box-shadow: 4px 4px 0px #3B281E; }
+  }
+</style>
+</head>
+<body data-active-tab="flights">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="26" cy="9" r="3.5" fill="#0EA5E9" stroke="#0C4A6E" stroke-width="1.5"/>
+              <path d="M4 29L14.5 11.5C15.4 10 17.6 10 18.5 11.5L29 29H4Z" fill="#0EA5E9" stroke="#0C4A6E" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M14.5 11.5C15.4 10 17.6 10 18.5 11.5L21.5 16.5L19 17.5L16.5 15.5L14 17.5L11.5 16.5L14.5 11.5Z" fill="#FFFFFF" stroke="#0C4A6E" stroke-width="1.4" stroke-linejoin="round"/>
+              <line x1="2" y1="29" x2="34" y2="29" stroke="#0C4A6E" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div style="min-width:0;">
+            <h1 class="brand-title">富士山 &amp; 東京 跨年</h1>
+            <p class="brand-sub">2026.12.30 – 2027.01.05・7人</p>
+          </div>
+        </div>
+        <!-- 雲端同步狀態膠囊 -->
+        <span id="sync-pill" class="sync-pill is-offline" aria-live="polite">
+          <span class="sync-dot"></span>
+          <span id="sync-text">離線快取中</span>
+        </span>
+      </div>
+
+      <!-- 頂部 4 等分膠囊導覽列 -->
+      <nav class="main-tabs" aria-label="主導覽">
+        <button type="button" class="tab-btn is-active" data-tab="flights">✈️ 航班住宿</button>
+        <button type="button" class="tab-btn" data-tab="itinerary">📅 每日行程</button>
+        <button type="button" class="tab-btn" data-tab="packing">🧳 行李準備</button>
+        <button type="button" class="tab-btn" data-tab="spots">🛍 必買必吃</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section id="panel-flights" class="tab-panel is-active stack"></section>
+    <section id="panel-itinerary" class="tab-panel stack"></section>
+    <section id="panel-packing" class="tab-panel stack"></section>
+    <section id="panel-spots" class="tab-panel stack"></section>
+  </main>
+
+  <!-- 編輯 / 新增彈窗 -->
+  <div id="overlay-edit" class="app-overlay modal-bottom">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div id="edit-header" style="flex:1;min-width:0;"></div>
+        <button type="button" class="nb-btn close-btn" data-close="overlay-edit" aria-label="關閉">✕</button>
+      </div>
+      <div id="edit-body"></div>
+    </div>
+  </div>
+
+  <!-- 現場採買 / 點餐大字卡 Lightbox -->
+  <div id="overlay-lightbox" class="app-overlay modal-bottom">
+    <div class="modal-sheet">
+      <div class="modal-head" style="align-items:center;">
+        <span class="pill pill-white" id="lb-pill-label">🛍 現場採買卡</span>
+        <button type="button" class="nb-btn close-btn" data-close="overlay-lightbox" aria-label="關閉">✕</button>
+      </div>
+      <div id="lightbox-body"></div>
+    </div>
+  </div>
+
+  <!-- 自訂刪除確認彈窗（不使用原生 alert / confirm） -->
+  <div id="overlay-confirm" class="app-overlay modal-center">
+    <div class="modal-box" style="text-align:center;">
+      <div style="font-size:28px;margin-bottom:6px;">🗑️</div>
+      <strong style="font-size:16px;">確定要刪除嗎？</strong>
+      <p id="confirm-msg" style="margin:6px 0 14px;font-size:12px;color:var(--coffee-soft);">刪除後將會從手冊中移除並同步給所有旅伴。</p>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="nb-btn" style="flex:1;min-height:42px;" data-close="overlay-confirm">取消</button>
+        <button type="button" id="btn-confirm-ok" class="nb-btn nb-btn-dark" style="flex:1;min-height:42px;">確定刪除</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast">已儲存</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+
+  var STORAGE_KEY = 'fuji_tokyo_2026_synced_v1';
+
+  var TRIP_DAYS = [
+    { id: '12-30', num: 1, label: '12/30', week: '週三', area: '出發 → 富士山', stay: 'HAOSTAY Villa Oishi Park', note: '第 1 晚' },
+    { id: '12-31', num: 2, label: '12/31', week: '週四', area: '富士山跨年', stay: 'HAOSTAY Villa Oishi Park', note: '第 2 晚' },
+    { id: '01-01', num: 3, label: '1/1', week: '週五', area: '富士山 → 新宿', stay: 'T4U Shinjyuku', note: '第 1 晚' },
+    { id: '01-02', num: 4, label: '1/2', week: '週六', area: '東京市區', stay: 'T4U Shinjyuku', note: '第 2 晚' },
+    { id: '01-03', num: 5, label: '1/3', week: '週日', area: '東京市區', stay: 'T4U Shinjyuku', note: '第 3 晚' },
+    { id: '01-04', num: 6, label: '1/4', week: '週一', area: '東京市區', stay: 'T4U Shinjyuku', note: '第 4 晚' },
+    { id: '01-05', num: 7, label: '1/5', week: '週二', area: '新宿 → 返程', stay: '返程（退房）', note: '' }
+  ];
+
+  // 嚴禁出現「飛機」
+  var TRANSIT_ICON = {
+    '步行': '🚶',
+    '地鐵/電車': '🚇',
+    '巴士': '🚌',
+    '計程車': '🚕',
+    '自駕': '🚗',
+    '': ''
+  };
+
+  function getDefaultMembers() {
+    return ['成員1', '成員2', '成員3', '成員4', '成員5', '成員6', '成員7'];
+  }
+
+  function getEmptyChecks() {
+    return [false, false, false, false, false, false, false];
+  }
+
+  function getDefaultState() {
+    return {
+      members: getDefaultMembers(),
+      itinerary: {
+        '12-30': [
+          { id: 'd1-1', time: '07:00', title: '高雄出發 → 成田 T1（11:25 抵達）', transit: '', mapUrl: '', note: '長榮航空 BR108' },
+          { id: 'd1-2', time: '14:30', title: '前往並入住 HAOSTAY Villa Oishi Park', transit: '自駕', mapUrl: 'https://www.google.com/maps/search/?api=1&query=HAOSTAY+Villa+Oishi+Park', note: '12/30–01/01（2晚）' }
+        ],
+        '12-31': [],
+        '01-01': [],
+        '01-02': [],
+        '01-03': [],
+        '01-04': [],
+        '01-05': [
+          { id: 'd7-1', time: '12:25', title: '成田 T1 → 高雄（15:45 抵達）', transit: '', mapUrl: '', note: '長榮航空 BR107' }
+        ]
+      },
+      packing: [
+        { id: 'pk-1', name: '護照（效期 6 個月以上）', cat: '證件/錢包', checks: getEmptyChecks() },
+        { id: 'pk-2', name: 'VJW 截圖 / 日本網卡 eSIM', cat: '證件/錢包', checks: getEmptyChecks() },
+        { id: 'pk-3', name: '日幣現金 / 信用卡', cat: '證件/錢包', checks: getEmptyChecks() },
+        { id: 'pk-4', name: '駕照正本＋日文譯本', cat: '證件/錢包', checks: getEmptyChecks() },
+        { id: 'pk-5', name: '發熱衣 / 羽絨外套 / 毛帽手套', cat: '衣物保暖', checks: getEmptyChecks() },
+        { id: 'pk-6', name: '行動電源 / 充電線 / 轉接頭', cat: '電子/充電', checks: getEmptyChecks() },
+        { id: 'pk-7', name: '常備藥 / 護唇膏 / 保濕乳液', cat: '洗漱藥品', checks: getEmptyChecks() }
+      ],
+      mustBuyUpdatedAt: '2026/12/22 14:30',
+      mustBuy: [
+        { id: 'mb-1', name: 'KATE 怪獸級持色唇膏', category: '彩妝化妝', price: '約 ¥1,540（含稅）', location: '新宿 @cosme / 松本清 / 唐吉訶德', summary: '日本開架唇膏霸主，鎖水成膜不沾杯，#03、#05、#11 最搶手。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=cosme+TOKYO+Harajuku', done: false, platforms: { threads: 6, x: 3, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 熱門：日本買怪獸唇膏色號超齊', url: 'https://www.threads.net/search?q=KATE%20怪獸級持色唇膏' }, { platform: 'X', title: 'X 熱議：リップモンスター必收色', url: 'https://x.com/search?q=KATE%20リップモンスター' }] },
+        { id: 'mb-2', name: 'MAQuillAGE 心機星魅輕羽粉餅', category: '彩妝化妝', price: '粉蕊約 ¥3,300', location: '新宿 @cosme / 藥妝店專櫃區', summary: '日系透明感奶油肌神物，粉質細緻不卡粉、持妝一整天。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, platforms: { threads: 5, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 推薦：去日本必囤心機粉餅', url: 'https://www.threads.net/search?q=心機星魅輕羽粉餅' }] },
+        { id: 'mb-3', name: 'KISSME 花漾美姬睫毛膏', category: '彩妝化妝', price: '約 ¥1,320（含稅）', location: '日本各大藥妝店 / LOFT', summary: '定型力超強不暈染，限定玫瑰棕色號在日本款式最齊全。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Shinjuku+LOFT', done: false, platforms: { threads: 4, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 必買：KISSME 睫毛膏', url: 'https://www.threads.net/search?q=KISSME%20睫毛膏' }] },
+        { id: 'mb-4', name: 'CANMAKE 臥蠶盤 / 腮紅', category: '彩妝化妝', price: '約 ¥792–¥1,045', location: '新宿藥妝店 / PLAZA / @cosme', summary: '日本平價彩妝天花板，台日韓女生包色首選。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=PLAZA+Shinjuku', done: false, platforms: { threads: 4, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 分享：CANMAKE 日本限定色必收', url: 'https://www.threads.net/search?q=CANMAKE%20日本限定' }] },
+        { id: 'mb-5', name: 'excel 眉筆 / KOSE 定妝噴霧', category: '彩妝化妝', price: '¥1,595 / ¥1,320', location: '新宿 @cosme / 松本清', summary: '手殘黨零失誤三合一眉筆＋超細緻防水防油定妝噴霧。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, platforms: { threads: 3, x: 2, guide: 2 }, sources: [{ platform: '攻略', title: '日本藥妝必買底妝定妝組', url: 'https://www.google.com/search?q=excel+眉筆+KOSE+定妝噴霧' }] },
+        { id: 'mb-6', name: 'TAKAMI 小藍瓶角質道美容液', category: '保養藥妝', price: '30ml 約 ¥5,500', location: '新宿伊勢丹 / @cosme TOKYO', summary: '水狀質地溫和調理毛孔與粉刺，退稅入手價差超有感。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Isetan+Shinjuku', done: false, platforms: { threads: 5, x: 3, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 狂推：TAKAMI 小藍瓶', url: 'https://www.threads.net/search?q=TAKAMI%20小藍瓶' }] },
+        { id: 'mb-7', name: 'LuLuLun EX / PDRN 面膜', category: '保養藥妝', price: '7片約 ¥880 / 28片 ¥2,640', location: '松本清 / 唐吉訶德 / 河口湖限定', summary: '紫盒外泌體爆紅，河口湖還能買富士山限定版！', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Don+Quijote+Shinjuku', done: false, platforms: { threads: 5, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 爆紅：LuLuLun 紫盒面膜', url: 'https://www.threads.net/search?q=LuLuLun%20紫盒' }] },
+        { id: 'mb-8', name: 'Quality 1st VC100 面膜', category: '保養藥妝', price: '7片裝 ¥770（含稅）', location: '日本各大藥妝店 / LOFT', summary: '高濃度維他命 C 奈米膠囊精華，敷 3 分鐘提亮超有感。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, platforms: { threads: 4, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 藥妝必掃：金色 VC100 面膜', url: 'https://www.threads.net/search?q=Quality%201st%20面膜' }] },
+        { id: 'mb-9', name: 'Melano CC 高純度維他命C精華', category: '保養藥妝', price: '約 ¥1,210', location: '日本各大藥妝店 / 唐吉訶德', summary: '平價亮白淡斑神器，搭配同系列酵素洗面乳超好用。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sundrug+Shinjuku', done: false, platforms: { threads: 3, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 必買：Melano CC', url: 'https://www.threads.net/search?q=Melano%20CC' }] },
+        { id: 'mb-10', name: 'Yunth 生VC美白安瓶', category: '保養藥妝', price: '28包入 ¥3,960', location: '@cosme / LOFT / 大型藥妝店', summary: '獨立單次包裝新鮮純維他命 C，上臉微溫秒吸收。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=cosme+TOKYO+Harajuku', done: false, platforms: { threads: 4, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 熱議：Yunth 生VC安瓶', url: 'https://www.threads.net/search?q=Yunth%20生VC' }] },
+        { id: 'mb-11', name: 'Curél 潤浸保濕 / suisai 酵素洗顏粉', category: '保養藥妝', price: '¥1,430 / ¥1,980', location: '日本各大藥妝店', summary: '日本冬季乾冷必備溫和保濕潔顏，旅行帶著洗超方便。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, platforms: { threads: 3, x: 1, guide: 2 }, sources: [{ platform: '攻略', title: '日本藥妝萬年回購潔顏榜', url: 'https://www.google.com/search?q=Curel+suisai' }] },
+        { id: 'mb-12', name: 'UHA 味覺糖 鐵＆葉酸軟糖', category: '保養藥妝', price: '依藥妝店免稅價', location: '新宿 / 上野各大藥妝店', summary: '超熱銷保健軟糖，葡萄口味好入口，幾乎人手一包必囤。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, platforms: { threads: 4, x: 1, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 藥妝熱銷：UHA 鐵軟糖', url: 'https://www.threads.net/search?q=UHA%20鐵%20軟糖' }] },
+        { id: 'mb-13', name: 'ReFa 尖尾梳', category: '保養藥妝', price: '約 ¥2,970–¥3,800', location: '新宿 Bic Camera / @cosme', summary: '高討論度隨身順髮梳，體積輕巧、抗靜電好梳理。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Bic+Camera+Shinjuku', done: false, platforms: { threads: 3, x: 2, guide: 1 }, sources: [{ platform: 'Threads', title: 'Threads 美妝好物：ReFa 梳', url: 'https://www.threads.net/search?q=ReFa%20梳' }] },
+        { id: 'mb-14', name: '龍角散 / 大正百保能黃金A', category: '保養藥妝', price: '依藥妝店標價', location: '日本各大藥妝店', summary: '富士山跨年冬季乾冷必備護喉與常備感冒藥。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Don+Quijote+Shinjuku', done: false, platforms: { threads: 3, x: 1, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 冬季必備藥妝', url: 'https://www.threads.net/search?q=龍角散+大正百保能' }] },
+        { id: 'mb-15', name: '新宿 牛舌の檸檬', category: '美食餐廳', price: '定食約 ¥2,800–¥3,800', location: '新宿西口步行 5 分鐘（建議訂位）', summary: '外脆內嫩多汁的極厚炭烤牛舌，配山藥泥麥飯超銷魂。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Gyutan+no+Lemon+Shinjuku', done: false, platforms: { threads: 6, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 狂推：新宿牛舌の檸檬', url: 'https://www.threads.net/search?q=牛舌の檸檬' }] },
+        { id: 'mb-16', name: '銀座 篝 雞白湯拉麵', category: '美食餐廳', price: '約 ¥1,400–¥1,900', location: '銀座本店 / Echika fit 銀座', summary: '濃郁如法式濃湯的黃金雞白湯，刨上黑松露超驚艷。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ginza+Kagari+Main+Branch', done: false, platforms: { threads: 4, x: 3, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 必吃拉麵：銀座篝', url: 'https://www.threads.net/search?q=銀座%20篝' }] },
+        { id: 'mb-17', name: '上野 鴨to蔥', category: '美食餐廳', price: '約 ¥1,100–¥1,450', location: '上野御徒町高架下（10:00–22:30）', summary: '鴨肉與大蔥熬煮清甜高湯，加點迷你親子丼必吃！', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kamo+to+Negi+Ueno', done: false, platforms: { threads: 5, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 排隊神店：上野鴨to蔥', url: 'https://www.threads.net/search?q=鴨to蔥' }] },
+        { id: 'mb-18', name: '日本橋 海鮮丼 つじ半', category: '美食餐廳', price: '約 ¥1,350–¥2,500', location: '日本橋本店', summary: '堆成小山的海鮮珠寶盒，最後倒入真鯛高湯做茶泡飯。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tsujihan+Nihonbashi', done: false, platforms: { threads: 4, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 東京必吃海鮮丼つじ半', url: 'https://www.threads.net/search?q=つじ半' }] },
+        { id: 'mb-19', name: '河口湖 餺飥藏 步成', category: '美食餐廳', price: '約 ¥1,650', location: '富士河口湖町船津 6931', summary: '邊眺望富士山邊吃黃金味噌南瓜餺飥麵，冬天超暖胃。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Houtou+Kura+Funari+Kawaguchiko', done: false, platforms: { threads: 4, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 河口湖必吃餺飥藏步成', url: 'https://www.threads.net/search?q=餺飥藏步成' }] },
+        { id: 'mb-20', name: '河口湖 不動茶屋 雲朵店', category: '美食餐廳', price: '約 ¥1,210', location: '東戀路店（白色雲朵建築）', summary: '富士山腳最具代表性的白色建築，在地人也愛的手作餺飥麵。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hoto+Fudo+Higashikoiji', done: false, platforms: { threads: 3, x: 2, guide: 2 }, sources: [{ platform: '攻略', title: '河口湖必拍雲朵建築不動茶屋', url: 'https://www.google.com/search?q=不動茶屋+東戀路店' }] },
+        { id: 'mb-21', name: '富士天婦羅 IDATEN', category: '美食餐廳', price: '約 ¥1,400–¥2,000', location: '河口湖站步行 1 分鐘', summary: '現炸香酥富士山大蝦天婦羅丼，車站出來馬上能吃。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Fuji+Tempura+IDATEN', done: false, platforms: { threads: 3, x: 1, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 河口湖站旁排隊天婦羅', url: 'https://www.threads.net/search?q=IDATEN%20河口湖' }] },
+        { id: 'mb-22', name: '富士山造型餅乾（河口湖纜車站旁）', category: '伴手禮', price: '3片 ¥620 / 5片 ¥980', location: '河口湖纜車站旁（10:00–17:00）', summary: '河口湖人氣最高拍照伴手禮，香草、紅茶、草莓與抹茶口味酥脆可愛。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=FUJIYAMA+COOKIE+Kawaguchiko', done: false, platforms: { threads: 4, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 河口湖必買富士山餅乾', url: 'https://www.threads.net/search?q=FUJIYAMA%20COOKIE' }] },
+        { id: 'mb-23', name: 'FUJISAN SHOKUPAN 吐司', category: '伴手禮', price: '吐司 ¥800（未稅）', location: '河口湖站步行 5 分鐘（週四休）', summary: '切面呈現藍白富士山造型，使用山梨巨峰葡萄汁與富士山天然水烘焙。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=FUJISAN+SHOKUPAN+Kawaguchiko', done: false, platforms: { threads: 3, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 脆友推薦藍白富士山吐司', url: 'https://www.threads.net/search?q=FUJISAN%20SHOKUPAN' }] },
+        { id: 'mb-24', name: 'NewYork Perfect Cheese / TOKYO TULIP ROSE', category: '伴手禮', price: '¥842–¥1,296', location: '東京車站 / 新宿 / 成田機場免稅店', summary: '東京兩大排隊伴手禮霸主：起司奶油脆餅與絕美鬱金香花束派。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=NewYork+Perfect+Cheese+Tokyo', done: false, platforms: { threads: 5, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 東京必搶伴手禮雙雄', url: 'https://www.threads.net/search?q=NewYork%20Perfect%20Cheese' }] }
+      ]
+    };
+  }
+
+  var state = getDefaultState();
+  var activeTab = 'flights';
+  var activeDayId = '12-30';
+  var itinerarySearch = '';
+  var packingFilter = 'all';
+  var activePackMember = 0;
+  var mustBuyFilter = '全部';
+  var expandedSources = {};
+  var confirmCallback = null;
+  var toastTimer = null;
+  var hudObserver = null;
+
+  /* 雲端同步控制 */
+  var cloudSaveFn = null;
+  var cloudUploadImageFn = null;
+  var isApplyingRemote = false;
+
+  function setSyncBadge(online, text) {
+    try {
+      var pill = document.getElementById('sync-pill');
+      var label = document.getElementById('sync-text');
+      if (!pill || !label) return;
+      pill.classList.toggle('is-offline', !online);
+      label.textContent = text;
+    } catch (e) {}
+  }
+
+  function normalizeState(parsed) {
+    var base = getDefaultState();
+    if (!parsed || typeof parsed !== 'object') return base;
+    var merged = Object.assign(base, parsed);
+    if (!Array.isArray(merged.members) || merged.members.length !== 7) {
+      merged.members = getDefaultMembers();
+    }
+    if (Array.isArray(merged.packing)) {
+      merged.packing.forEach(function (item) {
+        if (!Array.isArray(item.checks) || item.checks.length !== 7) {
+          item.checks = getEmptyChecks();
+        }
+      });
+    } else {
+      merged.packing = base.packing;
+    }
+    if (!merged.itinerary || typeof merged.itinerary !== 'object') {
+      merged.itinerary = base.itinerary;
+    }
+    if (!Array.isArray(merged.mustBuy)) {
+      merged.mustBuy = base.mustBuy;
+    }
+    return merged;
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        state = normalizeState(JSON.parse(raw));
+      }
+    } catch (e) {}
+  }
+
+  function persistLocal() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function saveState(msg) {
+    persistLocal();
+    renderAll();
+    if (msg) showToast(msg);
+    if (!isApplyingRemote && typeof cloudSaveFn === 'function') {
+      cloudSaveFn(state);
+    }
+  }
+
+  /* 提供給 Firebase 模組呼叫的同步橋接介面 */
+  window.__fujiApp = {
+    getState: function () { return state; },
+    applyRemoteState: function (remoteData) {
+      try {
+        isApplyingRemote = true;
+        state = normalizeState(remoteData);
+        persistLocal();
+        renderAll();
+      } catch (e) {
+        console.error('applyRemoteState error:', e);
+      } finally {
+        isApplyingRemote = false;
+      }
+    },
+    setCloudSave: function (fn) { cloudSaveFn = fn; },
+    setCloudUploadImage: function (fn) { cloudUploadImageFn = fn; },
+    setSyncBadge: setSyncBadge,
+    showToast: showToast
+  };
+
+  function esc(val) {
+    return String(val === null || val === undefined ? '' : val)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function uid(p) { return p + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6); }
+
+  function timeToMin(t) {
+    if (!t
