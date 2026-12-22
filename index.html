@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>富士山 &amp; 東京 跨年之旅 2026.12.30–2027.01.05｜7人旅遊手冊</title>
 <style>
+  /* =========================================================
+     全域設計變數與基礎設定（零外部框架，純原生 CSS）
+     ========================================================= */
   :root {
     --paper: #FAF6F0;
     --coffee: #3B281E;
@@ -14,6 +17,7 @@
     --terracotta: #D95338;
     --teal: #2B8A7E;
     --card-bg: #FFFFFF;
+    /* 行李準備：活力暖橘色系 */
     --orange: #F97316;
     --orange-dark: #EA580C;
     --orange-soft: #FFEDD5;
@@ -41,12 +45,14 @@
   }
 
   body {
-    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
     background-color: #E0F2FE;
     color: #0F172A;
   }
 
-  /* 第一頁：淺藍色系戰術 HUD */
+  /* =========================================================
+     第一頁背景：淺藍色系戰術 HUD
+     ========================================================= */
   body[data-active-tab="flights"] {
     background-color: #E0F2FE;
     background-image: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 50%, #EFF6FF 100%);
@@ -65,7 +71,7 @@
     background-size: 26px 26px;
   }
 
-  /* 第二頁：溫潤奶油手帳 */
+  /* 第二頁背景：溫潤奶油手帳 */
   body[data-active-tab="itinerary"] {
     background-color: var(--paper);
     background-image:
@@ -75,7 +81,7 @@
     color: var(--coffee);
   }
 
-  /* 第三頁：活力暖橘微格線 */
+  /* 第三頁背景：活力暖橘微格線 */
   body[data-active-tab="packing"] {
     background-color: #FFF7ED;
     background-image:
@@ -85,1256 +91,235 @@
     color: #431407;
   }
 
-  /* 第四頁：柔霧透明 Marimekko × GD 花花背景 */
-  body[data-active-tab="shopping"] {
-    background-color: #FDF8F6;
+  /* 第四頁背景：柔霧透明 Marimekko × GD 缺瓣雛菊花花設計 */
+  body[data-active-tab="spots"] {
+    background-color: #FFFCF7;
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg opacity='0.22'%3E%3Ccircle cx='30' cy='22' r='10' fill='%23F472B6'/%3E%3Ccircle cx='42' cy='30' r='10' fill='%23F472B6'/%3E%3Ccircle cx='38' cy='44' r='10' fill='%23F472B6'/%3E%3Ccircle cx='18' cy='32' r='10' fill='%23F472B6'/%3E%3Ccircle cx='30' cy='32' r='6' fill='%23FACC15'/%3E%3Ccircle cx='90' cy='80' r='10' fill='%2360A5FA'/%3E%3Ccircle cx='102' cy='88' r='10' fill='%2360A5FA'/%3E%3Ccircle cx='96' cy='102' r='10' fill='%2360A5FA'/%3E%3Ccircle cx='78' cy='90' r='10' fill='%2360A5FA'/%3E%3Ccircle cx='90' cy='90' r='6' fill='%23FDE047'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: auto, 120px 120px;
-    color: #3B281E;
+      linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 252, 247, 0.42) 50%, rgba(255, 255, 255, 0.58) 100%),
+      url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Crect width='220' height='220' fill='%23FFFCF7'/%3E%3Cg opacity='0.15'%3E%3Cg transform='translate(54,54)'%3E%3Ccircle cx='0' cy='-22' r='16' fill='%23E84A3A'/%3E%3Ccircle cx='21' cy='-7' r='16' fill='%23E84A3A'/%3E%3Ccircle cx='13' cy='18' r='16' fill='%23E84A3A'/%3E%3Ccircle cx='-13' cy='18' r='16' fill='%23E84A3A'/%3E%3Ccircle cx='-21' cy='-7' r='16' fill='%23E84A3A'/%3E%3Ccircle cx='0' cy='0' r='11' fill='%231E1B18'/%3E%3Ccircle cx='-3' cy='-3' r='3' fill='%23F4C150'/%3E%3C/g%3E%3Cg transform='translate(166,58) rotate(12)'%3E%3Cellipse cx='0' cy='-20' rx='8' ry='16' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='1.8'/%3E%3Cellipse cx='14' cy='-14' rx='8' ry='16' transform='rotate(45 14 -14)' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='1.8'/%3E%3Cellipse cx='20' cy='0' rx='8' ry='16' transform='rotate(90 20 0)' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='1.8'/%3E%3Cellipse cx='14' cy='14' rx='8' ry='16' transform='rotate(135 14 14)' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='1.8'/%3E%3Cellipse cx='0' cy='20' rx='8' ry='16' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='1.8'/%3E%3Cellipse cx='-14' cy='14' rx='8' ry='16' transform='rotate(-135 -14 14)' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='1.8'/%3E%3Cellipse cx='-20' cy='0' rx='8' ry='16' transform='rotate(-90 -20 0)' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='1.8'/%3E%3Ccircle cx='0' cy='0' r='9' fill='%23F4C150' stroke='%231E1B18' stroke-width='1.8'/%3E%3C/g%3E%3Cg transform='translate(158,168)'%3E%3Ccircle cx='0' cy='-18' r='13' fill='%23F2B830'/%3E%3Ccircle cx='17' cy='-6' r='13' fill='%23F2B830'/%3E%3Ccircle cx='11' cy='15' r='13' fill='%23F2B830'/%3E%3Ccircle cx='-11' cy='15' r='13' fill='%23F2B830'/%3E%3Ccircle cx='-17' cy='-6' r='13' fill='%23F2B830'/%3E%3Ccircle cx='0' cy='0' r='8' fill='%231E1B18'/%3E%3C/g%3E%3Cg transform='translate(52,166) rotate(-18)'%3E%3Cellipse cx='0' cy='-16' rx='6' ry='12' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='1.6'/%3E%3Cellipse cx='12' cy='-12' rx='6' ry='12' transform='rotate(45 12 -12)' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='1.6'/%3E%3Cellipse cx='16' cy='0' rx='6' ry='12' transform='rotate(90 16 0)' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='1.6'/%3E%3Cellipse cx='12' cy='12' rx='6' ry='12' transform='rotate(135 12 12)' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='1.6'/%3E%3Cellipse cx='0' cy='16' rx='6' ry='12' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='1.6'/%3E%3Cellipse cx='-12' cy='12' rx='6' ry='12' transform='rotate(-135 -12 12)' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='1.6'/%3E%3Cellipse cx='-16' cy='0' rx='6' ry='12' transform='rotate(-90 -16 0)' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='1.6'/%3E%3Ccircle cx='0' cy='0' r='7' fill='%23F4C150' stroke='%231E1B18' stroke-width='1.6'/%3E%3C/g%3E%3Ccircle cx='110' cy='110' r='6' fill='%231E1B18'/%3E%3Ccircle cx='112' cy='24' r='4' fill='%23E84A3A'/%3E%3Ccircle cx='24' cy='112' r='4' fill='%23F2B830'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, 220px 220px;
+    background-repeat: no-repeat, repeat;
+    color: #26201B;
   }
 
-  .app-shell {
-    position: relative;
-    z-index: 1;
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 14px 14px 28px;
+  button, a, input, select, textarea {
+    font-family: inherit;
+    touch-action: manipulation;
+  }
+  button, a { cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+
+  /* 彈跳視窗：關閉時絕對隱藏且不攔截觸控 */
+  .app-overlay {
+    display: none !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .app-overlay.is-open {
+    display: flex !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
   }
 
-  /* 頂部標題列 */
-  .top-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px 14px;
-    margin-bottom: 12px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.78);
+  /* 頂部固定導覽列 */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding: 10px 12px 8px;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    border-bottom: 2px solid var(--coffee);
+    background: rgba(250, 246, 240, 0.94);
+    transition: all 0.25s ease;
   }
-  .brand-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
+  body[data-active-tab="flights"] .site-header {
+    background: rgba(224, 242, 254, 0.84);
+    border-bottom: 1.5px solid #38BDF8;
+    color: #0C4A6E;
   }
+  body[data-active-tab="packing"] .site-header {
+    background: rgba(255, 247, 237, 0.94);
+    border-bottom: 2px solid var(--orange-dark);
+    color: #431407;
+  }
+  body[data-active-tab="spots"] .site-header {
+    background: rgba(255, 255, 255, 0.86);
+    border-bottom: 1.5px solid rgba(38, 32, 27, 0.2);
+    color: #26201B;
+  }
+
+  .header-inner { max-width: 640px; margin: 0 auto; }
+  .header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
   .brand-icon {
     width: 38px;
     height: 38px;
+    flex-shrink: 0;
     border-radius: 12px;
-    background: linear-gradient(135deg, #0EA5E9, #38BDF8);
+    border: 2px solid var(--coffee);
+    background: var(--milktea);
+    box-shadow: 2px 2px 0px var(--coffee);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0;
-    color: #fff;
+  }
+  body[data-active-tab="flights"] .brand-icon {
+    background: rgba(255, 255, 255, 0.78);
+    border-color: #0EA5E9;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+  }
+  body[data-active-tab="packing"] .brand-icon {
+    background: var(--orange-soft);
+    border-color: var(--orange-dark);
+    box-shadow: 2px 2px 0px var(--orange-dark);
   }
   .brand-title {
     margin: 0;
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 0.2px;
+    font-size: 15px;
+    font-weight: 900;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .brand-sub {
-    margin: 0;
-    font-size: 11px;
-    color: #64748B;
-    font-weight: 600;
-  }
-
-  /* 同步狀態膠囊 */
-  .sync-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 10px;
-    border-radius: 999px;
+    margin: 1px 0 0;
     font-size: 11px;
     font-weight: 700;
+    opacity: 0.75;
     white-space: nowrap;
-    flex-shrink: 0;
-    background: #FEF3C7;
-    color: #92400E;
-    border: 1px solid #FDE68A;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .sync-pill.synced {
-    background: #DCFCE7;
-    color: #166534;
-    border-color: #86EFAC;
+
+  /* 雲端連線狀態膠囊 */
+  .sync-pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    border: 1.5px solid rgba(16, 185, 129, 0.45);
+    background: rgba(236, 253, 245, 0.92);
+    color: #047857;
+  }
+  .sync-pill.is-offline {
+    border-color: rgba(245, 158, 11, 0.5);
+    background: rgba(255, 251, 235, 0.92);
+    color: #B45309;
   }
   .sync-dot {
     width: 7px;
     height: 7px;
-    border-radius: 50%;
-    background: #F59E0B;
+    border-radius: 999px;
+    background: #10B981;
   }
-  .sync-pill.synced .sync-dot {
-    background: #16A34A;
-    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
-  }
+  .sync-pill.is-offline .sync-dot { background: #F59E0B; }
 
-  /* 導覽分頁 */
-  .nav-tabs {
+  /* 4 等分膠囊分頁列（375px 一次完整看見） */
+  .main-tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    margin-bottom: 14px;
-    background: rgba(255, 255, 255, 0.65);
-    padding: 5px;
-    border-radius: 16px;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 9px;
   }
-  .nav-btn {
-    border: none;
+  .tab-btn {
+    min-height: 38px;
+    border-radius: 999px;
+    border: 2px solid transparent;
     background: transparent;
-    padding: 9px 4px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #475569;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    color: inherit;
+    opacity: 0.7;
+    font-size: 11.1px;
+    font-weight: 800;
+    padding: 4px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
     white-space: nowrap;
+    letter-spacing: -0.02em;
+    transition: all 0.18s ease;
   }
-  .nav-btn.active[data-tab="flights"] {
-    background: linear-gradient(135deg, #0284C7, #38BDF8);
-    color: #FFFFFF;
-    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.35);
-  }
-  .nav-btn.active[data-tab="itinerary"] {
+  .tab-btn.is-active {
+    opacity: 1;
     background: var(--coffee);
-    color: #FAF6F0;
-    box-shadow: 0 3px 8px rgba(59, 40, 30, 0.25);
+    color: #FFFFFF;
+    border-color: var(--coffee);
+    box-shadow: 1px 2px 0px #3B281E;
   }
-  .nav-btn.active[data-tab="packing"] {
+  body[data-active-tab="flights"] .tab-btn.is-active {
+    background: linear-gradient(135deg, #0EA5E9, #0284C7);
+    color: #FFFFFF;
+    border-color: #38BDF8;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.32);
+  }
+  body[data-active-tab="packing"] .tab-btn.is-active {
     background: linear-gradient(135deg, var(--orange), var(--orange-dark));
     color: #FFFFFF;
-    box-shadow: 0 3px 10px rgba(234, 88, 12, 0.32);
+    border-color: #C2410C;
+    box-shadow: 1px 2px 0px #9A3412;
   }
-  .nav-btn.active[data-tab="shopping"] {
-    background: linear-gradient(135deg, #EC4899, #F472B6);
+  body[data-active-tab="spots"] .tab-btn.is-active {
+    background: #26201B;
     color: #FFFFFF;
-    box-shadow: 0 3px 10px rgba(236, 72, 153, 0.3);
+    border-color: #26201B;
+    box-shadow: 2px 2px 0px rgba(232, 74, 58, 0.55);
   }
 
+  /* 主內容區 */
+  .app-main {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px 14px 28px;
+  }
   .tab-panel { display: none; }
-  .tab-panel.active { display: block; animation: fadeInUp 0.28s ease; }
+  .tab-panel.is-active { display: block; }
+  .stack > * + * { margin-top: 14px; }
+  .stack-sm > * + * { margin-top: 10px; }
 
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* =========================================================
-     第一頁：航班住宿（淺藍戰術 HUD，唯讀無編輯按鈕）
-     ========================================================= */
-  .hud-strip {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px;
-    padding: 8px 12px;
-    margin-bottom: 12px;
-    border-radius: 12px;
-    background: rgba(14, 165, 233, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.5);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    color: #0369A1;
-  }
-  .hud-card {
-    background: rgba(255, 255, 255, 0.62);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1.5px solid rgba(56, 189, 248, 0.55);
+  /* 通用元件 */
+  .nb-card {
+    background: var(--card-bg);
+    border: 2px solid var(--coffee);
     border-radius: 18px;
-    padding: 16px;
-    margin-bottom: 12px;
-    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.12), inset 0 1px 0 rgba(255,255,255,0.85);
+    box-shadow: var(--shadow-md);
   }
-  .hud-label {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 800;
-    color: #0284C7;
-    background: rgba(224, 242, 254, 0.9);
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    padding: 3px 9px;
-    border-radius: 999px;
-    margin-bottom: 8px;
-  }
-  .hud-title {
-    margin: 0 0 10px;
-    font-size: 18px;
-    font-weight: 800;
-    color: #0C4A6E;
-  }
-  .hud-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .hud-stat {
-    background: rgba(240, 249, 255, 0.8);
-    border: 1px solid rgba(125, 211, 252, 0.5);
-    border-radius: 12px;
-    padding: 10px;
-  }
-  .hud-stat small { display: block; font-size: 11px; color: #0369A1; font-weight: 600; }
-  .hud-stat strong { font-size: 20px; color: #0C4A6E; font-weight: 800; }
-  .hud-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 8px;
-    padding: 8px 13px;
-    border-radius: 10px;
-    background: #0284C7;
-    color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  /* =========================================================
-     第二頁：每日行程（奶油手帳 + RPG 關卡感）
-     ========================================================= */
-  .stage-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
+  .nb-card-sm {
+    background: var(--card-bg);
+    border: 2px solid var(--coffee);
     border-radius: 14px;
-    background: var(--milktea);
-    border: 2px solid var(--coffee);
     box-shadow: var(--shadow-sm);
-    margin-bottom: 12px;
-    font-weight: 800;
-    font-size: 13px;
   }
-  .day-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
-    margin-bottom: 14px;
-  }
-  .day-dot {
-    border: 2px solid var(--coffee);
-    background: #FFFFFF;
-    color: var(--coffee);
-    border-radius: 12px;
-    padding: 8px 2px;
-    text-align: center;
-    cursor: pointer;
-    font-weight: 800;
-    font-size: 12px;
-    box-shadow: 1px 1px 0 var(--coffee);
-  }
-  .day-dot small { display: block; font-size: 9px; font-weight: 600; color: var(--coffee-soft); }
-  .day-dot.active {
-    background: var(--terracotta);
-    color: #FFFFFF;
-    box-shadow: none;
-    transform: translate(1px, 1px);
-  }
-  .day-dot.active small { color: #FFEDD5; }
-
-  .itin-card {
-    background: #FFFFFF;
-    border: 2px solid var(--coffee);
-    border-radius: 16px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .itin-time {
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--terracotta);
-    margin-bottom: 2px;
-  }
-  .itin-title { font-size: 15px; font-weight: 800; margin: 0 0 3px; }
-  .itin-note { font-size: 12px; color: var(--coffee-soft); margin: 0; }
-  .itin-meta {
-    display: inline-block;
-    margin-top: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--milktea);
-    color: var(--coffee);
-  }
-
-  /* =========================================================
-     第三頁：行李準備（活力暖橘 #F97316 / #EA580C）
-     ========================================================= */
-  .pack-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-  .pack-title-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 20px;
-    font-weight: 800;
-    color: #431407;
-  }
-  .pack-badge {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  .nb-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
-    font-size: 18px;
-  }
-  .btn-outline-orange {
-    border: 1.5px solid #FB923C;
-    background: #FFFFFF;
-    color: var(--orange-dark);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 7px 11px;
-    border-radius: 999px;
-    cursor: pointer;
-  }
-  .pack-box {
-    background: #FFFFFF;
-    border: 1.5px solid #FDBA74;
-    border-radius: 16px;
-    padding: 13px 14px;
-    margin-bottom: 12px;
-  }
-  .progress-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .progress-pct { color: var(--orange-dark); font-size: 16px; font-weight: 800; }
-  .progress-track {
-    width: 100%;
-    height: 12px;
-    border-radius: 999px;
-    background: #FFEDD5;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    border-radius: 999px;
-    background: repeating-linear-gradient(
-      -45deg,
-      #F97316,
-      #F97316 8px,
-      #EA580C 8px,
-      #EA580C 16px
-    );
-    transition: width 0.25s ease;
-  }
-  .input-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .field-input, .field-select, .field-textarea {
-    width: 100%;
-    padding: 9px 11px;
-    border: 1.5px solid #E2E8F0;
-    border-radius: 10px;
-    font-size: 14px;
-    font-family: inherit;
-    background: #FFFFFF;
-    color: #0F172A;
-  }
-  .btn-primary-orange {
-    width: 100%;
-    border: none;
-    border-radius: 12px;
-    padding: 11px;
-    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
-    color: #FFFFFF;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 12px;
-  }
-  .chip-btn {
-    border: 1.5px solid #FDBA74;
-    background: #FFFFFF;
-    color: #9A3412;
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .chip-btn.active {
-    background: var(--orange-dark);
-    border-color: var(--orange-dark);
-    color: #FFFFFF;
-  }
-  .pack-item-card {
-    background: #FFFFFF;
-    border: 1.5px solid #FDBA74;
-    border-radius: 16px;
-    padding: 13px 14px;
-    margin-bottom: 10px;
-  }
-  .pack-item-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .pack-item-name { font-size: 15px; font-weight: 800; color: #431407; margin: 0 0 3px; }
-  .pack-item-meta { font-size: 11px; color: #EA580C; font-weight: 700; }
-  .member-checks {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
-  }
-  .member-btn {
-    border: 1.5px solid #FED7AA;
-    background: #FFF7ED;
-    color: #9A3412;
-    border-radius: 9px;
-    padding: 6px 2px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    text-align: center;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .member-btn.checked {
-    background: var(--orange);
-    border-color: var(--orange-dark);
-    color: #FFFFFF;
-  }
-
-  /* =========================================================
-     第四頁：必買必吃（柔霧毛玻璃）
-     ========================================================= */
-  .glass-card {
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(255, 255, 255, 0.92);
-    border-radius: 16px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-  }
-  .shop-row {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-  }
-  .shop-thumb {
-    width: 68px;
-    height: 68px;
-    border-radius: 12px;
-    background: #FCE7F3;
-    flex-shrink: 0;
-    object-fit: cover;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    border: 1px solid #FBCFE8;
-  }
-  .shop-info { flex: 1; min-width: 0; }
-  .shop-name { margin: 0 0 2px; font-size: 15px; font-weight: 800; }
-  .shop-note { margin: 0 0 6px; font-size: 12px; color: #64748B; }
-  .shop-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-
-  .btn-mini {
-    border: 1px solid #CBD5E1;
-    background: #FFFFFF;
-    color: #334155;
-    border-radius: 8px;
-    padding: 4px 9px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .btn-mini.done { background: #10B981; border-color: #059669; color: #FFFFFF; }
-  .btn-mini.danger { color: #DC2626; border-color: #FECACA; background: #FEF2F2; }
-
-  .btn-add-solid {
-    width: 100%;
-    border: none;
-    border-radius: 12px;
-    padding: 10px;
-    background: var(--coffee);
-    color: #FAF6F0;
-    font-size: 13px;
+    border: 2px solid var(--coffee);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
     font-weight: 800;
-    cursor: pointer;
-    margin-bottom: 12px;
-  }
-  .btn-pink {
-    background: linear-gradient(135deg, #EC4899, #F472B6);
-    color: #FFFFFF;
-  }
-
-  /* 彈窗 */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 999;
-    background: rgba(15, 23, 42, 0.45);
-    backdrop-filter: blur(4px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal-box {
-    width: 100%;
-    max-width: 420px;
-    max-height: 85vh;
-    overflow-y: auto;
     background: #FFFFFF;
-    border-radius: 18px;
-    padding: 18px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    color: var(--coffee);
+    transition: transform 0.08s ease;
   }
-  .modal-box h3 { margin: 0 0 12px; font-size: 17px; }
-  .form-group { margin-bottom: 10px; }
-  .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #475569; }
-  .modal-footer { display: flex; gap: 8px; margin-top: 14px; }
-  .btn-cancel {
-    flex: 1;
-    border: 1px solid #CBD5E1;
-    background: #F8FAFC;
-    color: #334155;
-    border-radius: 10px;
-    padding: 10px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .btn-save {
-    flex: 1;
-    border: none;
-    background: #0284C7;
-    color: #FFFFFF;
-    border-radius: 10px;
-    padding: 10px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .empty-hint {
-    text-align: center;
-    font-size: 13px;
-    color: #64748B;
-    padding: 20px 10px;
-  }
-  @media (max-width: 420px) {
-    .member-btn { font-size: 10px; padding: 5px 1px; }
-    .hud-grid { grid-template-columns: 1fr 1fr; }
-  }
-</style>
-</head>
-<body data-active-tab="flights">
-  <div class="app-shell">
-    <header class="top-header">
-      <div class="brand-wrap">
-        <div class="brand-icon">🗻</div>
-        <div>
-          <h1 class="brand-title">富士山 &amp; 東京 跨年</h1>
-          <p class="brand-sub">2026.12.30 – 2027.01.05・7人</p>
-        </div>
-      </div>
-      <div id="syncPill" class="sync-pill">
-        <span class="sync-dot"></span>
-        <span id="syncText">連線中...</span>
-      </div>
-    </header>
-
-    <nav class="nav-tabs">
-      <button class="nav-btn active" data-tab="flights">✈️ 航班住宿</button>
-      <button class="nav-btn" data-tab="itinerary">📅 每日行程</button>
-      <button class="nav-btn" data-tab="packing">🧳 行李準備</button>
-      <button class="nav-btn" data-tab="shopping">🛍 必買必吃</button>
-    </nav>
-
-    <!-- 1. 航班住宿（唯讀戰術 HUD） -->
-    <section id="tab-flights" class="tab-panel active">
-      <div class="hud-strip">
-        <span>MISSION: FUJI &amp; TOKYO</span>
-        <span>SQUAD: 7</span>
-        <span>STATUS: READY</span>
-      </div>
-      <div class="hud-card">
-        <span class="hud-label">去程航班</span>
-        <h2 class="hud-title">12/30・高雄 → 成田 T1</h2>
-        <div class="hud-grid">
-          <div class="hud-stat"><small>起飛時間</small><strong>07:00</strong></div>
-          <div class="hud-stat"><small>抵達時間</small><strong>11:25</strong></div>
-        </div>
-      </div>
-      <div class="hud-card">
-        <span class="hud-label">回程航班</span>
-        <h2 class="hud-title">01/05・成田 T1 → 高雄</h2>
-        <div class="hud-grid">
-          <div class="hud-stat"><small>起飛時間</small><strong>12:25</strong></div>
-          <div class="hud-stat"><small>抵達時間</small><strong>15:45</strong></div>
-        </div>
-      </div>
-      <div class="hud-card">
-        <span class="hud-label">富士山・2晚・12/30 – 01/01</span>
-        <h2 class="hud-title">HAOSTAY Villa Oishi Park</h2>
-        <a class="hud-link" href="https://maps.google.com/?q=HAOSTAY+Villa+Oishi+Park" target="_blank" rel="noopener">📍 開啟 Google Maps</a>
-      </div>
-      <div class="hud-card">
-        <span class="hud-label">東京新宿・4晚・01/01 – 01/05</span>
-        <h2 class="hud-title">T4U Shinjyuku</h2>
-        <a class="hud-link" href="https://maps.google.com/?q=T4U+Shinjyuku" target="_blank" rel="noopener">📍 開啟 Google Maps</a>
-      </div>
-    </section>
-
-    <!-- 2. 每日行程 -->
-    <section id="tab-itinerary" class="tab-panel">
-      <div class="stage-bar">
-        <span id="stageLabel">STAGE 01 / 07</span>
-        <span id="stageDate">12/30 (三)</span>
-      </div>
-      <div id="dayGrid" class="day-grid"></div>
-      <button id="btnAddItin" class="btn-add-solid">＋ 新增行程項目</button>
-      <div id="itinList"></div>
-    </section>
-
-    <!-- 3. 行李準備 -->
-    <section id="tab-packing" class="tab-panel">
-      <div class="pack-header">
-        <div class="pack-title-row">
-          <span class="pack-badge">🧳</span>
-          <span>行李準備</span>
-        </div>
-        <button id="btnEditMembers" class="btn-outline-orange">👥 設定 7 位成員暱稱</button>
-      </div>
-      <div class="pack-box">
-        <div class="progress-row">
-          <span>7 人總整備進度</span>
-          <span id="packPct" class="progress-pct">0% (0/0)</span>
-        </div>
-        <div class="progress-track">
-          <div id="packProgressFill" class="progress-fill" style="width:0%"></div>
-        </div>
-      </div>
-      <div class="pack-box">
-        <div class="input-row">
-          <input id="packNewName" class="field-input" type="text" placeholder="新增行李項目...">
-          <select id="packNewCat" class="field-select" style="width:130px;flex-shrink:0;">
-            <option value="證件/錢包">證件/錢包</option>
-            <option value="衣物保暖">衣物保暖</option>
-            <option value="電子/充電">電子/充電</option>
-            <option value="洗漱藥品">洗漱藥品</option>
-            <option value="其他">其他</option>
-          </select>
-        </div>
-        <button id="btnAddPack" class="btn-primary-orange">＋ 新增行李</button>
-      </div>
-      <div id="packFilterRow" class="chip-row"></div>
-      <div id="packList"></div>
-    </section>
-
-    <!-- 4. 必買必吃 -->
-    <section id="tab-shopping" class="tab-panel">
-      <div id="shopFilterRow" class="chip-row"></div>
-      <button id="btnAddShop" class="btn-add-solid btn-pink">＋ 新增必買／必吃推薦</button>
-      <div id="shopList"></div>
-    </section>
-  </div>
-
-  <!-- 成員暱稱彈窗 -->
-  <div id="memberModal" class="modal-backdrop">
-    <div class="modal-box">
-      <h3>👥 設定 7 位成員暱稱</h3>
-      <div id="memberInputs"></div>
-      <div class="modal-footer">
-        <button class="btn-cancel" data-close="memberModal">取消</button>
-        <button id="btnSaveMembers" class="btn-save" style="background:var(--orange-dark);">儲存並同步</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 新增/編輯行程彈窗 -->
-  <div id="itinModal" class="modal-backdrop">
-    <div class="modal-box">
-      <h3 id="itinModalTitle">新增行程項目</h3>
-      <div class="form-group">
-        <label>時間</label>
-        <input id="itinTime" class="field-input" type="text" placeholder="例如 11:25 或 14:00">
-      </div>
-      <div class="form-group">
-        <label>行程名稱</label>
-        <input id="itinTitle" class="field-input" type="text" placeholder="例如 抵達河口湖租車">
-      </div>
-      <div class="form-group">
-        <label>移動方式</label>
-        <select id="itinTransport" class="field-select">
-          <option value="🚗 自駕">🚗 自駕</option>
-          <option value="🚃 電車/地鐵">🚃 電車/地鐵</option>
-          <option value="🚌 巴士">🚌 巴士</option>
-          <option value="🚶 步行">🚶 步行</option>
-          <option value="🚕 計程車">🚕 計程車</option>
-          <option value="✈️ 航班">✈️ 航班</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>備註</label>
-        <textarea id="itinNote" class="field-textarea" rows="2" placeholder="地址、預約編號或注意事項..."></textarea>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-cancel" data-close="itinModal">取消</button>
-        <button id="btnSaveItin" class="btn-save">儲存並同步</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 新增必買必吃彈窗 -->
-  <div id="shopModal" class="modal-backdrop">
-    <div class="modal-box">
-      <h3>＋ 新增必買／必吃推薦</h3>
-      <div class="form-group">
-        <label>分類</label>
-        <select id="shopCat" class="field-select">
-          <option value="必買伴手禮">必買伴手禮</option>
-          <option value="必吃美食">必吃美食</option>
-          <option value="藥妝好物">藥妝好物</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>商品 / 店家名稱</label>
-        <input id="shopName" class="field-input" type="text" placeholder="例如 富士山餅乾、一蘭拉麵">
-      </div>
-      <div class="form-group">
-        <label>推薦原因 / 地點備註</label>
-        <input id="shopNote" class="field-input" type="text" placeholder="例如 河口湖限定、澀谷店">
-      </div>
-      <div class="form-group">
-        <label>圖片網址（選填）</label>
-        <input id="shopImgUrl" class="field-input" type="url" placeholder="https://...">
-      </div>
-      <div class="form-group">
-        <label>或直接上傳實拍照片（會上傳至雲端）</label>
-        <input id="shopImgFile" class="field-input" type="file" accept="image/*">
-      </div>
-      <div class="modal-footer">
-        <button class="btn-cancel" data-close="shopModal">取消</button>
-        <button id="btnSaveShop" class="btn-save" style="background:#EC4899;">儲存並同步</button>
-      </div>
-    </div>
-  </div>
-
-<script type="module">
-  // =========================================================
-  // Firebase 設定（已填入 fuji-tokyo-guide）
-  // =========================================================
-  const firebaseConfig = {
-    apiKey: "AIzaSyBOWhPK1us3GaQr3kE0KDOX8CmhT1caIKc",
-    authDomain: "fuji-tokyo-guide.firebaseapp.com",
-    projectId: "fuji-tokyo-guide",
-    storageBucket: "fuji-tokyo-guide.firebasestorage.app",
-    messagingSenderId: "837348803695",
-    appId: "1:837348803695:web:95ea32bf6af94e9ce0799a",
-    measurementId: "G-SD6SQX3WC3"
-  };
-
-  const LOCAL_KEY = "fuji_tokyo_2026_state_v1";
-  const DAY_DATES = ["12/30 (三)", "12/31 (四)", "01/01 (五)", "01/02 (六)", "01/03 (日)", "01/04 (一)", "01/05 (二)"];
-  const PACK_CATS = ["全部", "證件/錢包", "衣物保暖", "電子/充電", "洗漱藥品", "其他"];
-  const SHOP_CATS = ["全部", "必買伴手禮", "必吃美食", "藥妝好物"];
-
-  const DEFAULT_STATE = {
-    members: ["成員1", "成員2", "成員3", "成員4", "成員5", "成員6", "成員7"],
-    itinerary: {
-      "0": [
-        { id: "i1", time: "07:00", title: "高雄小港出發 → 成田 T1", transport: "✈️ 航班", note: "11:25 抵達日本" },
-        { id: "i2", time: "15:00", title: "入住 HAOSTAY Villa Oishi Park", transport: "🚗 自駕", note: "富士山 2 晚（12/30–01/01）" }
-      ],
-      "1": [],
-      "2": [
-        { id: "i3", time: "15:00", title: "入住 T4U Shinjyuku", transport: "🚗 自駕", note: "東京新宿 4 晚（01/01–01/05）" }
-      ],
-      "3": [],
-      "4": [],
-      "5": [],
-      "6": [
-        { id: "i4", time: "12:25", title: "成田 T1 起飛 → 高雄小港", transport: "✈️ 航班", note: "15:45 返抵高雄" }
-      ]
-    },
-    packing: [
-      { id: "p1", name: "護照（效期 6 個月以上）", cat: "證件/錢包", checks: [false,false,false,false,false,false,false] },
-      { id: "p2", name: "VJW 截圖 / 日本網卡 eSIM", cat: "證件/錢包", checks: [false,false,false,false,false,false,false] },
-      { id: "p3", name: "日幣現金 / 信用卡", cat: "證件/錢包", checks: [false,false,false,false,false,false,false] },
-      { id: "p4", name: "台灣駕照 + 日文譯本（自駕）", cat: "證件/錢包", checks: [false,false,false,false,false,false,false] },
-      { id: "p5", name: "發熱衣 / 羽絨外套 / 圍巾", cat: "衣物保暖", checks: [false,false,false,false,false,false,false] },
-      { id: "p6", name: "行動電源 / 充電線", cat: "電子/充電", checks: [false,false,false,false,false,false,false] },
-      { id: "p7", name: "常備藥品 / 暖暖包", cat: "洗漱藥品", checks: [false,false,false,false,false,false,false] }
-    ],
-    shopping: [
-      { id: "s1", cat: "必買伴手禮", name: "富士山餅乾禮盒", note: "河口湖大石公園限定", img: "", done: false },
-      { id: "s2", cat: "必吃美食", name: "新宿燒肉 / 拉麵", note: "回民宿前順路吃", img: "", done: false }
-    ]
-  };
-
-  let state = loadLocal();
-  let activeDay = 0;
-  let activePackCat = "全部";
-  let activeShopCat = "全部";
-  let editingItinId = null;
-
-  let db = null;
-  let storage = null;
-  let docRef = null;
-  let fbReady = false;
-  let firestoreFns = null;
-  let storageFns = null;
-
-  function uid(prefix) {
-    return prefix + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
-  }
-
-  function loadLocal() {
-    try {
-      const raw = localStorage.getItem(LOCAL_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        return {
-          members: Array.isArray(parsed.members) && parsed.members.length === 7 ? parsed.members : DEFAULT_STATE.members.slice(),
-          itinerary: parsed.itinerary && typeof parsed.itinerary === "object" ? parsed.itinerary : JSON.parse(JSON.stringify(DEFAULT_STATE.itinerary)),
-          packing: Array.isArray(parsed.packing) ? parsed.packing : JSON.parse(JSON.stringify(DEFAULT_STATE.packing)),
-          shopping: Array.isArray(parsed.shopping) ? parsed.shopping : JSON.parse(JSON.stringify(DEFAULT_STATE.shopping))
-        };
-      }
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_STATE));
-  }
-
-  function saveLocal() {
-    try {
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
-    } catch (e) {}
-  }
-
-  function setSyncUI(ok, text) {
-    const pill = document.getElementById("syncPill");
-    const label = document.getElementById("syncText");
-    if (!pill || !label) return;
-    pill.classList.toggle("synced", !!ok);
-    label.textContent = text;
-  }
-
-  async function saveState() {
-    saveLocal();
-    if (fbReady && docRef && firestoreFns) {
-      try {
-        await firestoreFns.setDoc(docRef, {
-          members: state.members,
-          itinerary: state.itinerary,
-          packing: state.packing,
-          shopping: state.shopping,
-          updatedAt: Date.now()
-        });
-        setSyncUI(true, "已同步・7人共用");
-      } catch (err) {
-        console.warn("Firestore save error:", err);
-        setSyncUI(false, "離線快取中");
-      }
-    }
-  }
-
-  // 初始化 Firebase（失敗自動降級為離線快取，絕不凍結畫面）
-  async function initFirebase() {
-    try {
-      const appMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
-      const fsMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
-      const stMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js");
-
-      const app = appMod.initializeApp(firebaseConfig);
-      db = fsMod.getFirestore(app);
-      storage = stMod.getStorage(app);
-      firestoreFns = fsMod;
-      storageFns = stMod;
-      docRef = fsMod.doc(db, "trips", "fuji-tokyo-2026");
-
-      fsMod.onSnapshot(docRef, (snap) => {
-        fbReady = true;
-        if (snap.exists()) {
-          const data = snap.data();
-          state = {
-            members: Array.isArray(data.members) && data.members.length === 7 ? data.members : state.members,
-            itinerary: data.itinerary || state.itinerary,
-            packing: Array.isArray(data.packing) ? data.packing : state.packing,
-            shopping: Array.isArray(data.shopping) ? data.shopping : state.shopping
-          };
-          saveLocal();
-          renderAll();
-        } else {
-          // 第一次啟動，把預設資料寫入雲端
-          saveState();
-        }
-        setSyncUI(true, "已同步・7人共用");
-      }, (err) => {
-        console.warn("onSnapshot error:", err);
-        setSyncUI(false, "離線快取中");
-      });
-    } catch (err) {
-      console.warn("Firebase init failed:", err);
-      setSyncUI(false, "離線快取中");
-    }
-  }
-
-  // =========================================================
-  // 畫面渲染
-  // =========================================================
-  function renderAll() {
-    renderItinerary();
-    renderPacking();
-    renderShopping();
-  }
-
-  function esc(str) {
-    return String(str || "").replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
-  }
-
-  // 分頁切換
-  document.querySelectorAll(".nav-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const tab = btn.dataset.tab;
-      document.body.setAttribute("data-active-tab", tab);
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
-    });
-  });
-
-  // 彈窗開關
-  function openModal(id) { document.getElementById(id).classList.add("open"); }
-  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-  document.querySelectorAll("[data-close]").forEach(btn => {
-    btn.addEventListener("click", () => closeModal(btn.dataset.close));
-  });
-
-  // --- 行程 ---
-  function renderItinerary() {
-    document.getElementById("stageLabel").textContent = `STAGE 0${activeDay + 1} / 07`;
-    document.getElementById("stageDate").textContent = DAY_DATES[activeDay];
-
-    const grid = document.getElementById("dayGrid");
-    grid.innerHTML = DAY_DATES.map((d, i) => `
-      <button class="day-dot ${i === activeDay ? "active" : ""}" data-day="${i}">
-        D${i + 1}<small>${d.split(" ")[0]}</small>
-      </button>
-    `).join("");
-    grid.querySelectorAll(".day-dot").forEach(b => {
-      b.addEventListener("click", () => { activeDay = Number(b.dataset.day); renderItinerary(); });
-    });
-
-    const items = state.itinerary[String(activeDay)] || [];
-    const list = document.getElementById("itinList");
-    if (!items.length) {
-      list.innerHTML = `<div class="empty-hint">這一天還沒有安排行程，點上方「＋ 新增行程項目」開始規劃吧！</div>`;
-      return;
-    }
-    list.innerHTML = items.map(item => `
-      <div class="itin-card">
-        <div>
-          <div class="itin-time">${esc(item.time || "彈性時間")}</div>
-          <p class="itin-title">${esc(item.title)}</p>
-          ${item.note ? `<p class="itin-note">${esc(item.note)}</p>` : ""}
-          <span class="itin-meta">${esc(item.transport || "🚗 自駕")}</span>
-        </div>
-        <div style="display:flex;gap:5px;flex-shrink:0;">
-          <button class="btn-mini" data-edit-itin="${item.id}">編輯</button>
-          <button class="btn-mini danger" data-del-itin="${item.id}">刪除</button>
-        </div>
-      </div>
-    `).join("");
-
-    list.querySelectorAll("[data-edit-itin]").forEach(b => {
-      b.addEventListener("click", () => {
-        const it = (state.itinerary[String(activeDay)] || []).find(x => x.id === b.dataset.editItin);
-        if (!it) return;
-        editingItinId = it.id;
-        document.getElementById("itinModalTitle").textContent = "編輯行程項目";
-        document.getElementById("itinTime").value = it.time || "";
-        document.getElementById("itinTitle").value = it.title || "";
-        document.getElementById("itinTransport").value = it.transport || "🚗 自駕";
-        document.getElementById("itinNote").value = it.note || "";
-        openModal("itinModal");
-      });
-    });
-
-    list.querySelectorAll("[data-del-itin]").forEach(b => {
-      b.addEventListener("click", () => {
-        state.itinerary[String(activeDay)] = (state.itinerary[String(activeDay)] || []).filter(x => x.id !== b.dataset.delItin);
-        renderItinerary();
-        saveState();
-      });
-    });
-  }
-
-  document.getElementById("btnAddItin").addEventListener("click", () => {
-    editingItinId = null;
-    document.getElementById("itinModalTitle").textContent = "新增行程項目";
-    document.getElementById("itinTime").value = "";
-    document.getElementById("itinTitle").value = "";
-    document.getElementById("itinTransport").value = "🚗 自駕";
-    document.getElementById("itinNote").value = "";
-    openModal("itinModal");
-  });
-
-  document.getElementById("btnSaveItin").addEventListener("click", () => {
-    const title = document.getElementById("itinTitle").value.trim();
-    if (!title) return;
-    const key = String(activeDay);
-    if (!state.itinerary[key]) state.itinerary[key] = [];
-    const obj = {
-      id: editingItinId || uid("i"),
-      time: document.getElementById("itinTime").value.trim(),
-      title,
-      transport: document.getElementById("itinTransport").value,
-      note: document.getElementById("itinNote").value.trim()
-    };
-    if (editingItinId) {
-      const idx = state.itinerary[key].findIndex(x => x.id === editingItinId);
-      if (idx >= 0) state.itinerary[key][idx] = obj;
-    } else {
-      state.itinerary[key].push(obj);
-    }
-    state.itinerary[key].sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
-    closeModal("itinModal");
-    renderItinerary();
-    saveState();
-  });
-
-  // --- 行李準備 ---
-  function renderPacking() {
-    let total = state.packing.length * 7;
-    let done = 0;
-    state.packing.forEach(item => {
-      (item.checks || []).forEach(c => { if (c) done++; });
-    });
-    const pct = total ? Math.round((done / total) * 100) : 0;
-    document.getElementById("packPct").textContent = `${pct}% (${done}/${total})`;
-    document.getElementById("packProgressFill").style.width = pct + "%";
-
-    const filterRow = document.getElementById("packFilterRow");
-    filterRow.innerHTML = PACK_CATS.map(c => `
-      <button class="chip-btn ${c === activePackCat ? "active" : ""}" data-pcat="${c}">${c}</button>
-    `).join("");
-    filterRow.querySelectorAll(".chip-btn").forEach(b => {
-      b.addEventListener("click", () => { activePackCat = b.dataset.pcat; renderPacking(); });
-    });
-
-    const shown = activePackCat === "全部" ? state.packing : state.packing.filter(x => x.cat === activePackCat);
-    const list = document.getElementById("packList");
-    if (!shown.length) {
-      list.innerHTML = `<div class="empty-hint">這個分類目前沒有行李項目。</div>`;
-      return;
-    }
-    list.innerHTML = shown.map(item => {
-      const checks = Array.isArray(item.checks) && item.checks.length === 7 ? item.checks : [false,false,false,false,false,false,false];
-      const count = checks.filter(Boolean).length;
-      return `
-        <div class="pack-item-card">
-          <div class="pack-item-top">
-            <div>
-              <p class="pack-item-name">${esc(item.name)}</p>
-              <div class="pack-item-meta">${esc(item.cat)}・${count}/7 已帶</div>
-            </div>
-            <button class="btn-mini danger" data-del-pack="${item.id}">刪除</button>
-          </div>
-          <div class="member-checks">
-            ${state.members.map((m, idx) => `
-              <button class="member-btn ${checks[idx] ? "checked" : ""}" data-pid="${item.id}" data-midx="${idx}">${esc(m)}</button>
-            `).join("")}
-          </div>
-        </div>
-      `;
-    }).join("");
-
-    list.querySelectorAll("[data-pid]").forEach(b => {
-      b.addEventListener("click", () => {
-        const item = state.packing.find(x => x.id === b.dataset.pid);
-        if (!item) return;
-        const idx = Number(b.dataset.midx);
-        if (!Array.isArray(item.checks) || item.checks.length !== 7) item.checks = [false,false,false,false,false,false,false];
-        item.checks[idx] = !item.checks[idx];
-        renderPacking();
-        saveState();
-      });
-    });
-
-    list.querySelectorAll("[data-del-pack]").forEach(b => {
-      b.addEventListener("click", () => {
-        state.packing = state.packing.filter(x => x.id !== b.dataset.delPack);
-        renderPacking();
-        saveState();
-      });
-    });
-  }
-
-  document.getElementById("btnAddPack").addEventListener("click", () => {
-    const input = document.getElementById("packNewName");
-    const name = input.value.trim();
-    if (!name) return;
-    const cat = document.getElementById("packNewCat").value;
-    state.packing.push({ id: uid("p"), name, cat, checks: [false,false,false,false,false,false,false] });
-    input.value = "";
-    renderPacking();
-    saveState();
-  });
-
-  document.getElementById("btnEditMembers").addEventListener("click", () => {
-    document.getElementById("memberInputs").innerHTML = state.members.map((m, i) => `
-      <div class="form-group">
-        <label>成員 ${i + 1}</label>
-        <input class="field-input member-nick" data-midx="${i}" value="${esc(m)}" maxlength="8">
-      </div>
-    `).join("");
-    openModal("memberModal");
-  });
-
-  document.getElementById("btnSaveMembers").addEventListener("click", () => {
-    document.querySelectorAll(".member-nick").forEach(inp => {
-      const i = Number(inp.dataset.midx);
-      state.members[i] = inp.value.trim() || `成員${i + 1}`;
-    });
-    closeModal("memberModal");
-    renderPacking();
-    saveState();
-  });
-
-  // --- 必買必吃 ---
-  function renderShopping() {
-    const filterRow = document.getElementById("shopFilterRow");
-    filterRow.innerHTML = SHOP_CATS.map(c => `
-      <button class="chip-btn ${c === activeShopCat ? "active" : ""}" style="${c === activeShopCat ? 'background:#EC4899;border-color:#EC4899;' : 'border-color:#F9A8D4;color:#9D174D;'}" data-scat="${c}">${c}</button>
-    `).join("");
-    filterRow.querySelectorAll(".chip-btn").forEach(b => {
-      b.addEventListener("click", () => { activeShopCat = b.dataset.scat; renderShopping(); });
-    });
-
-    const shown = activeShopCat === "全部" ? state.shopping : state.shopping.filter(x => x.cat === activeShopCat);
-    const list = document.getElementById("shopList");
-    if (!shown.length) {
-      list.innerHTML = `<div class="empty-hint">還沒有推薦項目，點上方按鈕新增吧！</div>`;
-      return;
-    }
-    list.innerHTML = shown.map(item => `
-      <div class="glass-card">
-        <div class="shop-row">
-          ${item.img
-            ? `<img class="shop-thumb" src="${esc(item.img)}" alt="">`
-            : `<div class="shop-thumb">${item.cat === "必吃美食" ? "🍜" : item.cat === "藥妝好物" ? "💄" : "🎁"}</div>`
-          }
-          <div class="shop-info">
-            <h3 class="shop-name">${esc(item.name)}</h3>
-            <p class="shop-note">${esc(item.cat)}${item.note ? "・" + esc(item.note) : ""}</p>
-            <div class="shop-actions">
-              <button class="btn-mini ${item.done ? "done" : ""}" data-toggle-shop="${item.id}">${item.done ? "✅ 已買/已吃" : "標記完成"}</button>
-              <button class="btn-mini danger" data-del-shop="${item.id}">刪除</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    `).join("");
-
-    list.querySelectorAll("[data-toggle-shop]").forEach(b => {
-      b.addEventListener("click", () => {
-        const it = state.shopping.find(x => x.id === b.dataset.toggleShop);
-        if (!it) return;
-        it.done = !it.done;
-        renderShopping();
-        saveState();
-      });
-    });
-
-    list.querySelectorAll("[data-del-shop]").forEach(b => {
-      b.addEventListener("click", () => {
-        state.shopping = state.shopping.filter(x => x.id !== b.dataset.delShop);
-        renderShopping();
-        saveState();
-      });
-    });
-  }
-
-  document.getElementById("btnAddShop").addEventListener("click", () => {
-    document.getElementById("shopName").value = "";
-    document.getElementById("shopNote").value = "";
-    document.getElementById("shopImgUrl").value = "";
-    document.getElementById("shopImgFile").value = "";
-    openModal("shopModal");
-  });
-
-  document.getElementById("btnSaveShop").addEventListener("click", async () => {
-    const name = document.getElementById("shopName").value.trim();
-    if (!name) return;
-    let img = document.getElementById("shopImgUrl").value.trim();
-    const fileInput = document.getElementById("shopImgFile");
-    const file = fileInput.files && fileInput.files[0];
-
-    if (file && storage && storageFns) {
-      try {
-        const fileRef = storageFns.ref(storage, `shopping/${Date.now()}_${file.name}`);
-        await storageFns.uploadBytes(fileRef, file);
-        img = await storageFns.getDownloadURL(fileRef);
-      } catch (err) {
-        console.warn("Storage upload error:", err);
-      }
-    }
-
-    state.shopping.unshift({
-      id: uid("s"),
-      cat: document.getElementById("shopCat").value,
-      name,
-      note: document.getElementById("shopNote").value.trim(),
-      img,
-      done: false
-    });
-    closeModal("shopModal");
-    renderShopping();
-    saveState();
-  });
-
-  renderAll();
-  initFirebase();
-</script>
-</body>
-</html>
+  .nb-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px #3B281E; }
+  .nb-btn-primary { background: var(--caramel); color: #FFFFFF; }
+  .nb-btn-dark { background: var(--coffee); color: #FFFFFF; }
+  .nb-input {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
