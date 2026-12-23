@@ -46,18 +46,18 @@
 
   body {
     padding-bottom: calc(56px + env(safe-area-inset-bottom));
-    background-color: #E0F2FE;
-    color: #0F172A;
+    background-color: #F4F4F5;
+    color: #111111;
   }
 
   /* =========================================================
-     第一頁背景：淺藍色系戰術 HUD
+     第一頁背景：黑白熊貓系戰術 HUD
      ========================================================= */
   body[data-active-tab="flights"] {
-    background-color: #E0F2FE;
-    background-image: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 50%, #EFF6FF 100%);
+    background-color: #F4F4F5;
+    background-image: linear-gradient(135deg, #FFFFFF 0%, #F4F4F5 52%, #E4E4E7 100%);
     background-attachment: fixed;
-    color: #0F172A;
+    color: #111111;
   }
   body[data-active-tab="flights"]::before {
     content: "";
@@ -66,8 +66,8 @@
     pointer-events: none;
     z-index: 0;
     background-image:
-      linear-gradient(rgba(14, 165, 233, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+      linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
     background-size: 26px 26px;
   }
 
@@ -140,9 +140,9 @@
     transition: all 0.25s ease;
   }
   body[data-active-tab="flights"] .site-header {
-    background: rgba(224, 242, 254, 0.84);
-    border-bottom: 1.5px solid #38BDF8;
-    color: #0C4A6E;
+    background: rgba(255, 255, 255, 0.86);
+    border-bottom: 1.5px solid #18181B;
+    color: #111111;
   }
   body[data-active-tab="packing"] .site-header {
     background: rgba(255, 247, 237, 0.94);
@@ -171,9 +171,9 @@
     justify-content: center;
   }
   body[data-active-tab="flights"] .brand-icon {
-    background: rgba(255, 255, 255, 0.78);
-    border-color: #0EA5E9;
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    background: #FFFFFF;
+    border-color: #111111;
+    box-shadow: 2px 2px 0px #111111;
   }
   body[data-active-tab="packing"] .brand-icon {
     background: var(--orange-soft);
@@ -259,10 +259,10 @@
     box-shadow: 1px 2px 0px #3B281E;
   }
   body[data-active-tab="flights"] .tab-btn.is-active {
-    background: linear-gradient(135deg, #0EA5E9, #0284C7);
+    background: linear-gradient(135deg, #27272A, #111111);
     color: #FFFFFF;
-    border-color: #38BDF8;
-    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.32);
+    border-color: #111111;
+    box-shadow: 0 4px 12px rgba(17, 17, 17, 0.25);
   }
   body[data-active-tab="packing"] .tab-btn.is-active {
     background: linear-gradient(135deg, var(--orange), var(--orange-dark));
@@ -383,7 +383,7 @@
   .pill-white { background: #FFFFFF; color: var(--coffee); }
 
   /* =========================================================
-     第一頁：淺藍色系戰術 HUD（嚴格唯讀、無任何編輯按鈕）
+     第一頁：黑白熊貓系戰術 HUD（嚴格唯讀、無任何編輯按鈕）
      ========================================================= */
   .hud-status-bar {
     display: flex;
@@ -392,16 +392,16 @@
     gap: 8px;
     padding: 9px 13px;
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.78);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1.5px solid #38BDF8;
-    box-shadow: 0 4px 16px rgba(14, 165, 233, 0.14);
+    border: 1.5px solid #18181B;
+    box-shadow: 0 4px 16px rgba(17, 17, 17, 0.08);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 0.04em;
-    color: #0369A1;
+    color: #18181B;
     white-space: nowrap;
     overflow-x: auto;
   }
@@ -410,26 +410,26 @@
     width: 7px;
     height: 7px;
     border-radius: 999px;
-    background: #0EA5E9;
-    box-shadow: 0 0 8px #38BDF8;
+    background: #111111;
+    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.14);
     margin-right: 5px;
     animation: hudPulse 2s infinite ease-in-out;
   }
   @keyframes hudPulse {
     0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.88); }
+    50% { opacity: 0.45; transform: scale(0.88); }
   }
   .hud-card {
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.78);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(56, 189, 248, 0.8);
+    border: 1.5px solid rgba(24, 24, 27, 0.85);
     border-radius: 20px;
     padding: 16px;
     box-shadow:
-      0 10px 26px rgba(14, 165, 233, 0.16),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    color: #0F172A;
+      0 10px 26px rgba(17, 17, 17, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    color: #111111;
     transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity, transform;
   }
@@ -450,15 +450,15 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11px;
     font-weight: 800;
-    background: #E0F2FE;
-    border: 1px solid #38BDF8;
-    color: #0369A1;
+    background: #18181B;
+    border: 1px solid #18181B;
+    color: #FFFFFF;
   }
   .hud-route {
     margin: 12px 0;
     font-size: 18px;
     font-weight: 900;
-    color: #0C4A6E;
+    color: #111111;
   }
   .hud-time-grid {
     display: grid;
@@ -466,17 +466,17 @@
     gap: 10px;
   }
   .hud-time-box {
-    background: rgba(240, 249, 255, 0.9);
-    border: 1px solid #BAE6FD;
+    background: rgba(244, 244, 245, 0.92);
+    border: 1px solid #D4D4D8;
     border-radius: 14px;
     padding: 10px 12px;
   }
-  .hud-time-label { font-size: 10.5px; font-weight: 700; color: #0284C7; }
+  .hud-time-label { font-size: 10.5px; font-weight: 700; color: #52525B; }
   .hud-time-val {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 24px;
     font-weight: 900;
-    color: #0C4A6E;
+    color: #111111;
     margin-top: 2px;
     font-variant-numeric: tabular-nums;
   }
@@ -488,12 +488,12 @@
     min-height: 46px;
     padding: 0 20px;
     border-radius: 999px;
-    background: linear-gradient(135deg, #0EA5E9, #0284C7);
-    border: 1.5px solid #38BDF8;
+    background: linear-gradient(135deg, #3F3F46, #111111);
+    border: 1.5px solid #111111;
     color: #FFFFFF;
     font-size: 13.5px;
     font-weight: 800;
-    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.32);
+    box-shadow: 0 6px 16px rgba(17, 17, 17, 0.22);
   }
   .hud-map-btn:active { transform: scale(0.98); }
 
@@ -1081,10 +1081,10 @@
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">
             <svg viewBox="0 0 36 36" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="26" cy="9" r="3.5" fill="#0EA5E9" stroke="#0C4A6E" stroke-width="1.5"/>
-              <path d="M4 29L14.5 11.5C15.4 10 17.6 10 18.5 11.5L29 29H4Z" fill="#0EA5E9" stroke="#0C4A6E" stroke-width="1.8" stroke-linejoin="round"/>
-              <path d="M14.5 11.5C15.4 10 17.6 10 18.5 11.5L21.5 16.5L19 17.5L16.5 15.5L14 17.5L11.5 16.5L14.5 11.5Z" fill="#FFFFFF" stroke="#0C4A6E" stroke-width="1.4" stroke-linejoin="round"/>
-              <line x1="2" y1="29" x2="34" y2="29" stroke="#0C4A6E" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="26" cy="9" r="3.5" fill="#3F3F46" stroke="#111111" stroke-width="1.5"/>
+              <path d="M4 29L14.5 11.5C15.4 10 17.6 10 18.5 11.5L29 29H4Z" fill="#3F3F46" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M14.5 11.5C15.4 10 17.6 10 18.5 11.5L21.5 16.5L19 17.5L16.5 15.5L14 17.5L11.5 16.5L14.5 11.5Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+              <line x1="2" y1="29" x2="34" y2="29" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
           </div>
           <div style="min-width:0;">
@@ -1426,7 +1426,7 @@ document.addEventListener('DOMContentLoaded', function () {
     try { renderMustBuy(); } catch (e) {}
   }
 
-  /* 1. 航班住宿（淺藍色系戰術 HUD，嚴格唯讀、無任何編輯按鈕） */
+  /* 1. 航班住宿（黑白熊貓系戰術 HUD，嚴格唯讀、無任何編輯按鈕） */
   function renderFlights() {
     var el = document.getElementById('panel-flights');
     el.innerHTML =
