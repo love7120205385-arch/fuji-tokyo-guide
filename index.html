@@ -1332,6 +1332,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var confirmCallback = null;
   var toastTimer = null;
   var hudObserver = null;
+  var isComposing = false;
 
   /* 雲端同步控制 */
   var cloudSaveFn = null;
@@ -1546,7 +1547,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (activeTab === 'flights') initFlightScrollReveal();
   }
 
-  /* 2. 每日行程（四色 Google 地圖圖標，有輸入地址或連結才顯示） */
+  /* 2. 每日行程（四色 Google 地圖圖標，有輸入地址或連結才顯示；輸入搜尋時不重建 input 以防注音輸入法斷字） */
   function getNodeStyle(item) {
     var t = item.transit || '', title = item.title || '';
     if (title.indexOf('機場') !== -1 || title.indexOf('出發') !== -1 || title.indexOf('成田') !== -1) return { bg: '#D7F0E9', icon: '🛫' };
@@ -1559,21 +1560,9 @@ document.addEventListener('DOMContentLoaded', function () {
     return { bg: '#F3E7D8', icon: TRANSIT_ICON[t] || '📍' };
   }
 
-  function renderItinerary() {
-    var el = document.getElementById('panel-itinerary');
-    var day = TRIP_DAYS[0];
-    for (var i = 0; i < TRIP_DAYS.length; i++) if (TRIP_DAYS[i].id === activeDayId) { day = TRIP_DAYS[i]; break; }
-    var stagePct = Math.round((day.num / 7) * 100);
-    sortDay(activeDayId);
-    var rawList = state.itinerary[activeDayId] || [];
+  function buildItineraryTimelineHtml(day, rawList) {
     var q = itinerarySearch.trim().toLowerCase();
     var list = q ? rawList.filter(function (x) { return ((x.title || '') + (x.note || '') + (x.transit || '')).toLowerCase().indexOf(q) !== -1; }) : rawList;
-
-    var daysHtml = TRIP_DAYS.map(function (d) {
-      return '<button type="button" class="day-dot-btn' + (d.id === activeDayId ? ' is-active' : '') + '" data-day-id="' + d.id + '">' +
-        '<span class="day-dot"></span><span class="day-date">' + d.label + '</span><span class="day-week">' + d.week + '</span>' +
-      '</button>';
-    }).join('');
 
     var gmapsIcon = '<svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/>' +
@@ -1583,38 +1572,66 @@ document.addEventListener('DOMContentLoaded', function () {
       '<circle cx="12" cy="9" r="3" fill="#FFFFFF"/>' +
     '</svg>';
 
-    var timelineHtml = list.length === 0
-      ? '<div class="empty-state"><div style="font-size:28px;margin-bottom:6px;">🗺️</div><div style="font-size:14px;font-weight:900;">' + day.label + '（' + day.week + '）尚未排入行程</div><div style="font-size:12px;color:var(--coffee-soft);margin-top:4px;">點擊上方「+ 新增行程」建立關卡任務</div></div>'
-      : '<div class="timeline-list">' + list.map(function (item, idx) {
-          var ri = rawList.indexOf(item), isLast = idx === list.length - 1, node = getNodeStyle(item);
-          var rawMap = String(item.mapUrl || '').trim();
-          var mapHref = rawMap ? (rawMap.indexOf('http') === 0 ? rawMap : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(rawMap)) : '';
-          var metaHtml = (mapHref || item.transit)
-            ? '<div class="tl-meta">' +
-                (mapHref ? '<a class="tl-map-chip" href="' + esc(mapHref) + '" target="_blank" rel="noopener" title="開啟 Google Maps" aria-label="開啟 Google Maps">' + gmapsIcon + '</a>' : '') +
-                (item.transit ? '<span class="tl-transit">' + (TRANSIT_ICON[item.transit] || '') + ' ' + esc(item.transit) + '</span>' : '') +
-              '</div>'
-            : '';
-          return '<div class="timeline-row' + (isLast ? ' tl-row-last' : '') + '">' +
-            '<div class="tl-time">' + (item.time ? esc(item.time) : '--:--') + '</div>' +
-            '<div class="tl-rail"><span class="tl-node" style="background:' + node.bg + ';">' + node.icon + '</span>' + (!isLast ? '<span class="tl-line"></span>' : '') + '</div>' +
-            '<div class="tl-body">' +
-              '<div class="tl-top"><h3 class="tl-title">' + esc(item.title) + '</h3>' +
-                '<div class="tl-actions"><button type="button" class="tl-icon-btn" data-edit-it="' + ri + '" aria-label="編輯">✏️</button><button type="button" class="tl-icon-btn" data-del-it="' + ri + '" aria-label="刪除">🗑</button></div>' +
-              '</div>' +
-              metaHtml +
-              (item.note ? '<p class="tl-note">' + esc(item.note) + '</p>' : '') +
-            '</div></div>';
-        }).join('') + '</div>';
+    if (list.length === 0) {
+      return '<div class="empty-state"><div style="font-size:28px;margin-bottom:6px;">🗺️</div><div style="font-size:14px;font-weight:900;">' + day.label + '（' + day.week + '）' + (q ? '找不到符合「' + esc(itinerarySearch) + '」的行程' : '尚未排入行程') + '</div><div style="font-size:12px;color:var(--coffee-soft);margin-top:4px;">點擊上方「+ 新增行程」建立關卡任務</div></div>';
+    }
+    return '<div class="timeline-list">' + list.map(function (item, idx) {
+      var ri = rawList.indexOf(item), isLast = idx === list.length - 1, node = getNodeStyle(item);
+      var rawMap = String(item.mapUrl || '').trim();
+      var mapHref = rawMap ? (rawMap.indexOf('http') === 0 ? rawMap : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(rawMap)) : '';
+      var metaHtml = (mapHref || item.transit)
+        ? '<div class="tl-meta">' +
+            (mapHref ? '<a class="tl-map-chip" href="' + esc(mapHref) + '" target="_blank" rel="noopener" title="開啟 Google Maps" aria-label="開啟 Google Maps">' + gmapsIcon + '</a>' : '') +
+            (item.transit ? '<span class="tl-transit">' + (TRANSIT_ICON[item.transit] || '') + ' ' + esc(item.transit) + '</span>' : '') +
+          '</div>'
+        : '';
+      return '<div class="timeline-row' + (isLast ? ' tl-row-last' : '') + '">' +
+        '<div class="tl-time">' + (item.time ? esc(item.time) : '--:--') + '</div>' +
+        '<div class="tl-rail"><span class="tl-node" style="background:' + node.bg + ';">' + node.icon + '</span>' + (!isLast ? '<span class="tl-line"></span>' : '') + '</div>' +
+        '<div class="tl-body">' +
+          '<div class="tl-top"><h3 class="tl-title">' + esc(item.title) + '</h3>' +
+            '<div class="tl-actions"><button type="button" class="tl-icon-btn" data-edit-it="' + ri + '" aria-label="編輯">✏️</button><button type="button" class="tl-icon-btn" data-del-it="' + ri + '" aria-label="刪除">🗑</button></div>' +
+          '</div>' +
+          metaHtml +
+          (item.note ? '<p class="tl-note">' + esc(item.note) + '</p>' : '') +
+        '</div></div>';
+    }).join('') + '</div>';
+  }
+
+  function updateItineraryResults() {
+    var wrap = document.getElementById('it-timeline-wrap');
+    if (!wrap) { renderItinerary(); return; }
+    var day = TRIP_DAYS[0];
+    for (var i = 0; i < TRIP_DAYS.length; i++) if (TRIP_DAYS[i].id === activeDayId) { day = TRIP_DAYS[i]; break; }
+    sortDay(activeDayId);
+    var rawList = state.itinerary[activeDayId] || [];
+    wrap.innerHTML = buildItineraryTimelineHtml(day, rawList);
+    var chip = document.getElementById('it-count-chip');
+    if (chip) chip.textContent = rawList.length + ' 站';
+  }
+
+  function renderItinerary() {
+    var el = document.getElementById('panel-itinerary');
+    var day = TRIP_DAYS[0];
+    for (var i = 0; i < TRIP_DAYS.length; i++) if (TRIP_DAYS[i].id === activeDayId) { day = TRIP_DAYS[i]; break; }
+    var stagePct = Math.round((day.num / 7) * 100);
+    sortDay(activeDayId);
+    var rawList = state.itinerary[activeDayId] || [];
+
+    var daysHtml = TRIP_DAYS.map(function (d) {
+      return '<button type="button" class="day-dot-btn' + (d.id === activeDayId ? ' is-active' : '') + '" data-day-id="' + d.id + '">' +
+        '<span class="day-dot"></span><span class="day-date">' + d.label + '</span><span class="day-week">' + d.week + '</span>' +
+      '</button>';
+    }).join('');
 
     el.innerHTML =
       '<div class="section-head"><div class="section-title-wrap"><div class="section-badge">📅</div><h2 class="section-title">每日行程</h2></div><span class="pill pill-white">自動依時間排序</span></div>' +
       '<div class="nb-card-sm stage-bar-card"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:900;"><span>STAGE 0' + day.num + ' / 07</span><span style="color:var(--coffee-soft);">' + day.label + ' ' + esc(day.area) + '</span></div><div class="stage-track"><div class="stage-fill" style="width:' + stagePct + '%;"></div></div></div>' +
       '<div class="days-wrap"><div class="days-track">' + daysHtml + '</div></div>' +
       '<div class="nb-card stay-banner"><span class="washi-tape"></span><div class="stay-banner-icon">' + (day.num <= 2 ? '🗻' : day.num === 7 ? '🛫' : '🗼') + '</div><div style="min-width:0;flex:1;"><div style="font-size:11px;font-weight:800;color:var(--coffee-soft);">DAY ' + day.num + ' 住宿</div><div style="font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🏨 ' + esc(day.stay) + (day.note ? '・' + day.note : '') + '</div></div></div>' +
-      '<div class="search-row"><input id="it-search" class="nb-input" value="' + esc(itinerarySearch) + '" placeholder="搜尋今日景點、備註..."><div class="nb-card-sm count-chip">' + rawList.length + ' 站</div></div>' +
+      '<div class="search-row"><input id="it-search" class="nb-input" value="' + esc(itinerarySearch) + '" placeholder="搜尋今日景點、備註..."><div id="it-count-chip" class="nb-card-sm count-chip">' + rawList.length + ' 站</div></div>' +
       '<button type="button" class="nb-btn nb-btn-primary add-quest-btn" data-add-it="1">+ 新增行程</button>' +
-      timelineHtml;
+      '<div id="it-timeline-wrap">' + buildItineraryTimelineHtml(day, rawList) + '</div>';
   }
 
   /* 3. 行李準備（活力暖橘 + 上方直接顯示 7 位成員切換、單一勾選圓鈕） */
@@ -1697,7 +1714,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '</div>';
   }
 
-  /* 4. 必買必吃（柔霧透明 Marimekko × GD 花花設計 + 1.5萬+排行 + 貼網址自動歸類 + 搜尋） */
+  /* 4. 必買必吃（柔霧透明 Marimekko × GD 花花設計 + 1.5萬+排行 + 貼網址自動歸類 + 不斷字即時搜尋） */
   function getTotalSrc(item) {
     var p = item.platforms || {};
     return (Number(p.threads) || 0) + (Number(p.x) || 0) + (Number(p.guide) || 0);
@@ -1777,14 +1794,12 @@ document.addEventListener('DOMContentLoaded', function () {
     return getProductSvg(item.id);
   }
 
-  function renderMustBuy() {
-    var el = document.getElementById('panel-spots');
+  function updateMustBuyResults() {
     var all = (state.mustBuy || []).slice().sort(function (a, b) {
       var diff = getTotalSrc(b) - getTotalSrc(a);
       if (diff !== 0) return diff;
       return (b.highTraffic ? 1 : 0) - (a.highTraffic ? 1 : 0);
     });
-    var cats = ['全部', '美食餐廳', '伴手禮', '紀念品', '彩妝品', '保養品', '價差大商品', '已買/已吃'];
     var filtered = mustBuyFilter === '全部'
       ? all
       : mustBuyFilter === '已買/已吃'
@@ -1804,34 +1819,33 @@ document.addEventListener('DOMContentLoaded', function () {
     var searchTopic = mustBuySearch.trim() || (mustBuyFilter !== '全部' && mustBuyFilter !== '已買/已吃' ? '東京 富士山 ' + mustBuyFilter : '東京 富士山 必買必吃 2026');
     var qEnc = encodeURIComponent(searchTopic);
 
-    el.innerHTML =
-      '<div class="section-head"><div class="section-title-wrap"><div class="section-badge" style="background:#E84A3A;color:#fff;border-color:#26201B;">🛍</div><div><h2 class="section-title">必買必吃 &amp; 藥妝排行</h2><p class="section-sub">1.5萬+流量推薦自動排名・每分類最多 ' + MAX_PER_CAT + ' 個</p></div></div></div>' +
-      '<div class="mb-tools-box">' +
-        '<div class="mb-tool-row">' +
-          '<input id="mb-search" class="mb-tool-input" value="' + esc(mustBuySearch) + '" placeholder="🔍 搜尋想買／想吃的商品或店名...">' +
-          (mustBuySearch ? '<button type="button" class="mb-tool-btn" data-mb-clear-search="1">清除</button>' : '') +
-        '</div>' +
-        '<div class="mb-quick-links">' +
-          '<span>一鍵查平台：</span>' +
-          '<a class="mb-quick-pill" href="https://www.threads.net/search?q=' + qEnc + '" target="_blank" rel="noopener">🧵 Threads</a>' +
-          '<a class="mb-quick-pill" href="https://x.com/search?q=' + qEnc + '&amp;f=top" target="_blank" rel="noopener">𝕏 熱門</a>' +
-          '<a class="mb-quick-pill" href="https://www.google.com/search?q=' + qEnc + '" target="_blank" rel="noopener">🔎 攻略</a>' +
-        '</div>' +
-        '<div class="mb-tool-row" style="padding-top:4px;border-top:1px dashed rgba(38,32,27,0.14);">' +
-          '<input id="mb-paste-url" class="mb-tool-input" type="url" placeholder="🔗 貼上 Threads / X / 攻略文章網址自動歸類...">' +
-          '<button type="button" class="mb-tool-btn is-accent" data-mb-analyze-url="1">✨ 自動歸類</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="mb-header-bar">' +
-        '<span style="font-size:11px;font-weight:700;color:#574B42;">手動更新：<strong style="color:#26201B;">' + esc(state.mustBuyUpdatedAt) + '</strong>・共 ' + list.length + (totalMatched > MAX_PER_CAT ? '/' + totalMatched : '') + ' 筆（上限 ' + MAX_PER_CAT + '）</span>' +
-        '<div style="display:flex;gap:6px;">' +
-          '<button type="button" class="nb-btn" style="min-height:36px;padding:0 11px;font-size:11px;border-radius:999px;background:#26201B;color:#FFF;border-color:#26201B;" data-mb-refresh="1">↻ 手動更新排名</button>' +
-          '<button type="button" class="nb-btn nb-btn-primary" style="min-height:36px;padding:0 11px;font-size:11px;border-radius:999px;background:#E84A3A;border-color:#26201B;" data-mb-add="1">+ 新增推薦</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="filter-scroll">' + cats.map(function (c) { return '<button type="button" class="filter-chip' + (mustBuyFilter === c ? ' is-active' : '') + '" data-mb-filter="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
-      '<div class="stack-sm">' +
-        (list.length === 0 ? '<div class="empty-state">找不到符合條件的推薦，可點上方「一鍵查平台」後貼上網址自動歸類！</div>' : list.map(function (item, idx) {
+    var clearBtn = document.getElementById('mb-clear-btn');
+    if (clearBtn) clearBtn.style.display = mustBuySearch ? '' : 'none';
+
+    var quickEl = document.getElementById('mb-quick-links');
+    if (quickEl) {
+      quickEl.innerHTML =
+        '<span>一鍵查平台：</span>' +
+        '<a class="mb-quick-pill" href="https://www.threads.net/search?q=' + qEnc + '" target="_blank" rel="noopener">🧵 Threads</a>' +
+        '<a class="mb-quick-pill" href="https://x.com/search?q=' + qEnc + '&amp;f=top" target="_blank" rel="noopener">𝕏 熱門</a>' +
+        '<a class="mb-quick-pill" href="https://www.google.com/search?q=' + qEnc + '" target="_blank" rel="noopener">🔎 攻略</a>';
+    }
+
+    var countEl = document.getElementById('mb-count-text');
+    if (countEl) {
+      countEl.innerHTML = '手動更新：<strong style="color:#26201B;">' + esc(state.mustBuyUpdatedAt) + '</strong>・共 ' + list.length + (totalMatched > MAX_PER_CAT ? '/' + totalMatched : '') + ' 筆（上限 ' + MAX_PER_CAT + '）';
+    }
+
+    var filterBtns = document.querySelectorAll('#mb-filter-row [data-mb-filter]');
+    for (var fi = 0; fi < filterBtns.length; fi++) {
+      filterBtns[fi].classList.toggle('is-active', filterBtns[fi].getAttribute('data-mb-filter') === mustBuyFilter);
+    }
+
+    var resultsEl = document.getElementById('mb-results');
+    if (!resultsEl) return;
+    resultsEl.innerHTML = list.length === 0
+      ? '<div class="empty-state">找不到符合條件的推薦，可點上方「一鍵查平台」後貼上網址自動歸類！</div>'
+      : list.map(function (item, idx) {
           var rank = idx + 1, rkCls = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : 'rank-other';
           var p = item.platforms || {}, total = getTotalSrc(item), isExp = !!expandedSources[item.id], origIdx = state.mustBuy.indexOf(item);
           var mapHref = item.mapUrl || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.name));
@@ -1857,8 +1871,43 @@ document.addEventListener('DOMContentLoaded', function () {
                 '<button type="button" class="nb-btn" style="min-height:36px;padding:0 11px;font-size:11px;border-radius:999px;margin-left:auto;" data-mb-del="' + origIdx + '">刪除</button>' +
               '</div></div>' : '') +
           '</article>';
-        }).join('')) +
-      '</div>';
+        }).join('');
+  }
+
+  function renderMustBuy() {
+    var el = document.getElementById('panel-spots');
+    var cats = ['全部', '美食餐廳', '伴手禮', '紀念品', '彩妝品', '保養品', '價差大商品', '已買/已吃'];
+
+    // 若搜尋框已存在，只局部更新結果清單，避免摧毀 input 導致中文注音輸入法斷字
+    if (document.getElementById('mb-search') && document.getElementById('mb-results')) {
+      updateMustBuyResults();
+      return;
+    }
+
+    el.innerHTML =
+      '<div class="section-head"><div class="section-title-wrap"><div class="section-badge" style="background:#E84A3A;color:#fff;border-color:#26201B;">🛍</div><div><h2 class="section-title">必買必吃 &amp; 藥妝排行</h2><p class="section-sub">1.5萬+流量推薦自動排名・每分類最多 ' + MAX_PER_CAT + ' 個</p></div></div></div>' +
+      '<div class="mb-tools-box">' +
+        '<div class="mb-tool-row">' +
+          '<input id="mb-search" class="mb-tool-input" type="search" value="' + esc(mustBuySearch) + '" placeholder="🔍 搜尋想買／想吃的商品或店名..." autocomplete="off">' +
+          '<button type="button" id="mb-clear-btn" class="mb-tool-btn" data-mb-clear-search="1" style="display:' + (mustBuySearch ? '' : 'none') + ';">清除</button>' +
+        '</div>' +
+        '<div id="mb-quick-links" class="mb-quick-links"></div>' +
+        '<div class="mb-tool-row" style="padding-top:4px;border-top:1px dashed rgba(38,32,27,0.14);">' +
+          '<input id="mb-paste-url" class="mb-tool-input" type="url" placeholder="🔗 貼上 Threads / X / 攻略文章網址自動歸類...">' +
+          '<button type="button" class="mb-tool-btn is-accent" data-mb-analyze-url="1">✨ 自動歸類</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="mb-header-bar">' +
+        '<span id="mb-count-text" style="font-size:11px;font-weight:700;color:#574B42;"></span>' +
+        '<div style="display:flex;gap:6px;">' +
+          '<button type="button" class="nb-btn" style="min-height:36px;padding:0 11px;font-size:11px;border-radius:999px;background:#26201B;color:#FFF;border-color:#26201B;" data-mb-refresh="1">↻ 手動更新排名</button>' +
+          '<button type="button" class="nb-btn nb-btn-primary" style="min-height:36px;padding:0 11px;font-size:11px;border-radius:999px;background:#E84A3A;border-color:#26201B;" data-mb-add="1">+ 新增推薦</button>' +
+        '</div>' +
+      '</div>' +
+      '<div id="mb-filter-row" class="filter-scroll">' + cats.map(function (c) { return '<button type="button" class="filter-chip' + (mustBuyFilter === c ? ' is-active' : '') + '" data-mb-filter="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
+      '<div id="mb-results" class="stack-sm"></div>';
+
+    updateMustBuyResults();
   }
 
   /* 彈窗：設定 7 位成員暱稱 */
@@ -2060,7 +2109,13 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       /* 必買必吃 */
-      if (t.closest('[data-mb-clear-search]')) { mustBuySearch = ''; renderMustBuy(); return; }
+      if (t.closest('[data-mb-clear-search]')) {
+        mustBuySearch = '';
+        var sInp = document.getElementById('mb-search');
+        if (sInp) { sInp.value = ''; sInp.focus(); }
+        updateMustBuyResults();
+        return;
+      }
       if (t.closest('[data-mb-analyze-url]')) {
         var urlInp = document.getElementById('mb-paste-url');
         var rawUrl = urlInp ? urlInp.value.trim() : '';
@@ -2081,9 +2136,9 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       if (t.closest('[data-mb-add]')) { openMustBuyAddModal({}); return; }
       var mbf = t.closest('[data-mb-filter]');
-      if (mbf) { mustBuyFilter = mbf.getAttribute('data-mb-filter'); renderMustBuy(); return; }
+      if (mbf) { mustBuyFilter = mbf.getAttribute('data-mb-filter'); updateMustBuyResults(); return; }
       var mbs = t.closest('[data-toggle-src]');
-      if (mbs) { var sid = mbs.getAttribute('data-toggle-src'); expandedSources[sid] = !expandedSources[sid]; renderMustBuy(); return; }
+      if (mbs) { var sid = mbs.getAttribute('data-toggle-src'); expandedSources[sid] = !expandedSources[sid]; updateMustBuyResults(); return; }
       var mbd = t.closest('[data-mb-done]');
       if (mbd) {
         var mi2 = parseInt(mbd.getAttribute('data-mb-done'), 10);
@@ -2124,19 +2179,36 @@ document.addEventListener('DOMContentLoaded', function () {
     } catch (err) { console.error(err); }
   });
 
+  /* 中文輸入法 (IME 注音 / 拼音) 組合事件防護 */
+  document.addEventListener('compositionstart', function (e) {
+    var id = e.target && e.target.id;
+    if (id === 'mb-search' || id === 'it-search') {
+      isComposing = true;
+    }
+  });
+
+  document.addEventListener('compositionend', function (e) {
+    var id = e.target && e.target.id;
+    if (id === 'mb-search') {
+      isComposing = false;
+      mustBuySearch = e.target.value;
+      updateMustBuyResults();
+    } else if (id === 'it-search') {
+      isComposing = false;
+      itinerarySearch = e.target.value;
+      updateItineraryResults();
+    }
+  });
+
   document.addEventListener('input', function (e) {
     try {
       var id = e.target && e.target.id;
       if (id === 'it-search') {
         itinerarySearch = e.target.value;
-        renderItinerary();
-        var inp = document.getElementById('it-search');
-        if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+        if (!isComposing && !e.isComposing) updateItineraryResults();
       } else if (id === 'mb-search') {
         mustBuySearch = e.target.value;
-        renderMustBuy();
-        var mInp = document.getElementById('mb-search');
-        if (mInp) { mInp.focus(); mInp.setSelectionRange(mInp.value.length, mInp.value.length); }
+        if (!isComposing && !e.isComposing) updateMustBuyResults();
       } else if (id === 'mb-add-name' || id === 'mb-add-summary' || id === 'mb-add-url') {
         var nameVal = (document.getElementById('mb-add-name') || {}).value || '';
         var sumVal = (document.getElementById('mb-add-summary') || {}).value || '';
