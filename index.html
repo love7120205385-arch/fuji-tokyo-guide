@@ -831,6 +831,72 @@
     justify-content: space-between;
     gap: 8px;
   }
+  .mb-tools-box {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(38, 32, 27, 0.18);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 4px 14px rgba(38, 32, 27, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .mb-tool-row {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+  .mb-tool-input {
+    flex: 1;
+    min-width: 0;
+    background: #FFFFFF;
+    border: 1.5px solid rgba(38, 32, 27, 0.25);
+    border-radius: 11px;
+    padding: 8px 11px;
+    font-size: 13px;
+    color: #26201B;
+    font-weight: 600;
+  }
+  .mb-tool-input:focus { outline: none; border-color: #26201B; }
+  .mb-tool-btn {
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 11px;
+    border: 1.5px solid #26201B;
+    background: #26201B;
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .mb-tool-btn.is-accent {
+    background: #E84A3A;
+    border-color: #26201B;
+  }
+  .mb-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 11px;
+    color: #574B42;
+    font-weight: 700;
+  }
+  .mb-quick-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(38, 32, 27, 0.22);
+    background: #FFFCF7;
+    color: #26201B;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
   .mb-card {
     background: rgba(255, 255, 255, 0.84);
     backdrop-filter: blur(10px);
@@ -891,6 +957,7 @@
   .mb-tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(239, 230, 219, 0.9); color: #3B281E; }
   .mb-tag-x { background: #E6ECF2; }
   .mb-tag-guide { background: #F8E5D4; }
+  .mb-tag-hot { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
   .mb-rec-count { margin-top: 6px; font-size: 11px; font-weight: 900; color: #C4452B; }
   .mb-price {
     display: inline-block;
@@ -1158,6 +1225,7 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   var STORAGE_KEY = 'fuji_tokyo_2026_synced_v1';
+  var MAX_PER_CAT = 150;
 
   var TRIP_DAYS = [
     { id: '12-30', num: 1, label: '12/30', week: '週三', area: '出發 → 富士山', stay: 'HAOSTAY Villa Oishi Park', note: '第 1 晚' },
@@ -1185,6 +1253,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function getEmptyChecks() {
     return [false, false, false, false, false, false, false];
+  }
+
+  var MUST_BUY_CATS = ['美食餐廳', '伴手禮', '紀念品', '彩妝品', '保養品', '價差大商品'];
+
+  function mapLegacyCategory(cat) {
+    if (cat === '彩妝化妝') return '彩妝品';
+    if (cat === '保養藥妝') return '保養品';
+    if (MUST_BUY_CATS.indexOf(cat) !== -1) return cat;
+    return '伴手禮';
   }
 
   function getDefaultState() {
@@ -1215,30 +1292,30 @@ document.addEventListener('DOMContentLoaded', function () {
       ],
       mustBuyUpdatedAt: '2026/12/22 14:30',
       mustBuy: [
-        { id: 'mb-1', name: 'KATE 怪獸級持色唇膏', category: '彩妝化妝', price: '約 ¥1,540（含稅）', location: '新宿 @cosme / 松本清 / 唐吉訶德', summary: '日本開架唇膏霸主，鎖水成膜不沾杯，#03、#05、#11 最搶手。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=cosme+TOKYO+Harajuku', done: false, platforms: { threads: 6, x: 3, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 熱門：日本買怪獸唇膏色號超齊', url: 'https://www.threads.net/search?q=KATE%20怪獸級持色唇膏' }, { platform: 'X', title: 'X 熱議：リップモンスター必收色', url: 'https://x.com/search?q=KATE%20リップモンスター' }] },
-        { id: 'mb-2', name: 'MAQuillAGE 心機星魅輕羽粉餅', category: '彩妝化妝', price: '粉蕊約 ¥3,300', location: '新宿 @cosme / 藥妝店專櫃區', summary: '日系透明感奶油肌神物，粉質細緻不卡粉、持妝一整天。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, platforms: { threads: 5, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 推薦：去日本必囤心機粉餅', url: 'https://www.threads.net/search?q=心機星魅輕羽粉餅' }] },
-        { id: 'mb-3', name: 'KISSME 花漾美姬睫毛膏', category: '彩妝化妝', price: '約 ¥1,320（含稅）', location: '日本各大藥妝店 / LOFT', summary: '定型力超強不暈染，限定玫瑰棕色號在日本款式最齊全。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Shinjuku+LOFT', done: false, platforms: { threads: 4, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 必買：KISSME 睫毛膏', url: 'https://www.threads.net/search?q=KISSME%20睫毛膏' }] },
-        { id: 'mb-4', name: 'CANMAKE 臥蠶盤 / 腮紅', category: '彩妝化妝', price: '約 ¥792–¥1,045', location: '新宿藥妝店 / PLAZA / @cosme', summary: '日本平價彩妝天花板，台日韓女生包色首選。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=PLAZA+Shinjuku', done: false, platforms: { threads: 4, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 分享：CANMAKE 日本限定色必收', url: 'https://www.threads.net/search?q=CANMAKE%20日本限定' }] },
-        { id: 'mb-5', name: 'excel 眉筆 / KOSE 定妝噴霧', category: '彩妝化妝', price: '¥1,595 / ¥1,320', location: '新宿 @cosme / 松本清', summary: '手殘黨零失誤三合一眉筆＋超細緻防水防油定妝噴霧。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, platforms: { threads: 3, x: 2, guide: 2 }, sources: [{ platform: '攻略', title: '日本藥妝必買底妝定妝組', url: 'https://www.google.com/search?q=excel+眉筆+KOSE+定妝噴霧' }] },
-        { id: 'mb-6', name: 'TAKAMI 小藍瓶角質道美容液', category: '保養藥妝', price: '30ml 約 ¥5,500', location: '新宿伊勢丹 / @cosme TOKYO', summary: '水狀質地溫和調理毛孔與粉刺，退稅入手價差超有感。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Isetan+Shinjuku', done: false, platforms: { threads: 5, x: 3, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 狂推：TAKAMI 小藍瓶', url: 'https://www.threads.net/search?q=TAKAMI%20小藍瓶' }] },
-        { id: 'mb-7', name: 'LuLuLun EX / PDRN 面膜', category: '保養藥妝', price: '7片約 ¥880 / 28片 ¥2,640', location: '松本清 / 唐吉訶德 / 河口湖限定', summary: '紫盒外泌體爆紅，河口湖還能買富士山限定版！', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Don+Quijote+Shinjuku', done: false, platforms: { threads: 5, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 爆紅：LuLuLun 紫盒面膜', url: 'https://www.threads.net/search?q=LuLuLun%20紫盒' }] },
-        { id: 'mb-8', name: 'Quality 1st VC100 面膜', category: '保養藥妝', price: '7片裝 ¥770（含稅）', location: '日本各大藥妝店 / LOFT', summary: '高濃度維他命 C 奈米膠囊精華，敷 3 分鐘提亮超有感。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, platforms: { threads: 4, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 藥妝必掃：金色 VC100 面膜', url: 'https://www.threads.net/search?q=Quality%201st%20面膜' }] },
-        { id: 'mb-9', name: 'Melano CC 高純度維他命C精華', category: '保養藥妝', price: '約 ¥1,210', location: '日本各大藥妝店 / 唐吉訶德', summary: '平價亮白淡斑神器，搭配同系列酵素洗面乳超好用。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sundrug+Shinjuku', done: false, platforms: { threads: 3, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 必買：Melano CC', url: 'https://www.threads.net/search?q=Melano%20CC' }] },
-        { id: 'mb-10', name: 'Yunth 生VC美白安瓶', category: '保養藥妝', price: '28包入 ¥3,960', location: '@cosme / LOFT / 大型藥妝店', summary: '獨立單次包裝新鮮純維他命 C，上臉微溫秒吸收。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=cosme+TOKYO+Harajuku', done: false, platforms: { threads: 4, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 熱議：Yunth 生VC安瓶', url: 'https://www.threads.net/search?q=Yunth%20生VC' }] },
-        { id: 'mb-11', name: 'Curél 潤浸保濕 / suisai 酵素洗顏粉', category: '保養藥妝', price: '¥1,430 / ¥1,980', location: '日本各大藥妝店', summary: '日本冬季乾冷必備溫和保濕潔顏，旅行帶著洗超方便。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, platforms: { threads: 3, x: 1, guide: 2 }, sources: [{ platform: '攻略', title: '日本藥妝萬年回購潔顏榜', url: 'https://www.google.com/search?q=Curel+suisai' }] },
-        { id: 'mb-12', name: 'UHA 味覺糖 鐵＆葉酸軟糖', category: '保養藥妝', price: '依藥妝店免稅價', location: '新宿 / 上野各大藥妝店', summary: '超熱銷保健軟糖，葡萄口味好入口，幾乎人手一包必囤。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, platforms: { threads: 4, x: 1, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 藥妝熱銷：UHA 鐵軟糖', url: 'https://www.threads.net/search?q=UHA%20鐵%20軟糖' }] },
-        { id: 'mb-13', name: 'ReFa 尖尾梳', category: '保養藥妝', price: '約 ¥2,970–¥3,800', location: '新宿 Bic Camera / @cosme', summary: '高討論度隨身順髮梳，體積輕巧、抗靜電好梳理。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Bic+Camera+Shinjuku', done: false, platforms: { threads: 3, x: 2, guide: 1 }, sources: [{ platform: 'Threads', title: 'Threads 美妝好物：ReFa 梳', url: 'https://www.threads.net/search?q=ReFa%20梳' }] },
-        { id: 'mb-14', name: '龍角散 / 大正百保能黃金A', category: '保養藥妝', price: '依藥妝店標價', location: '日本各大藥妝店', summary: '富士山跨年冬季乾冷必備護喉與常備感冒藥。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Don+Quijote+Shinjuku', done: false, platforms: { threads: 3, x: 1, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 冬季必備藥妝', url: 'https://www.threads.net/search?q=龍角散+大正百保能' }] },
-        { id: 'mb-15', name: '新宿 牛舌の檸檬', category: '美食餐廳', price: '定食約 ¥2,800–¥3,800', location: '新宿西口步行 5 分鐘（建議訂位）', summary: '外脆內嫩多汁的極厚炭烤牛舌，配山藥泥麥飯超銷魂。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Gyutan+no+Lemon+Shinjuku', done: false, platforms: { threads: 6, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 狂推：新宿牛舌の檸檬', url: 'https://www.threads.net/search?q=牛舌の檸檬' }] },
-        { id: 'mb-16', name: '銀座 篝 雞白湯拉麵', category: '美食餐廳', price: '約 ¥1,400–¥1,900', location: '銀座本店 / Echika fit 銀座', summary: '濃郁如法式濃湯的黃金雞白湯，刨上黑松露超驚艷。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ginza+Kagari+Main+Branch', done: false, platforms: { threads: 4, x: 3, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 必吃拉麵：銀座篝', url: 'https://www.threads.net/search?q=銀座%20篝' }] },
-        { id: 'mb-17', name: '上野 鴨to蔥', category: '美食餐廳', price: '約 ¥1,100–¥1,450', location: '上野御徒町高架下（10:00–22:30）', summary: '鴨肉與大蔥熬煮清甜高湯，加點迷你親子丼必吃！', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kamo+to+Negi+Ueno', done: false, platforms: { threads: 5, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 排隊神店：上野鴨to蔥', url: 'https://www.threads.net/search?q=鴨to蔥' }] },
+        { id: 'mb-1', name: 'KATE 怪獸級持色唇膏', category: '彩妝品', price: '約 ¥1,540（含稅）', location: '新宿 @cosme / 松本清 / 唐吉訶德', summary: '日本開架唇膏霸主，鎖水成膜不沾杯，#03、#05、#11 最搶手。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=cosme+TOKYO+Harajuku', done: false, highTraffic: true, platforms: { threads: 6, x: 3, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 熱門：日本買怪獸唇膏色號超齊', url: 'https://www.threads.net/search?q=KATE%20怪獸級持色唇膏' }, { platform: 'X', title: 'X 熱議：リップモンスター必收色', url: 'https://x.com/search?q=KATE%20リップモンスター' }] },
+        { id: 'mb-2', name: 'MAQuillAGE 心機星魅輕羽粉餅', category: '彩妝品', price: '粉蕊約 ¥3,300', location: '新宿 @cosme / 藥妝店專櫃區', summary: '日系透明感奶油肌神物，粉質細緻不卡粉、持妝一整天。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, highTraffic: true, platforms: { threads: 5, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 推薦：去日本必囤心機粉餅', url: 'https://www.threads.net/search?q=心機星魅輕羽粉餅' }] },
+        { id: 'mb-3', name: 'KISSME 花漾美姬睫毛膏', category: '彩妝品', price: '約 ¥1,320（含稅）', location: '日本各大藥妝店 / LOFT', summary: '定型力超強不暈染，限定玫瑰棕色號在日本款式最齊全。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Shinjuku+LOFT', done: false, platforms: { threads: 4, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 必買：KISSME 睫毛膏', url: 'https://www.threads.net/search?q=KISSME%20睫毛膏' }] },
+        { id: 'mb-4', name: 'CANMAKE 臥蠶盤 / 腮紅', category: '彩妝品', price: '約 ¥792–¥1,045', location: '新宿藥妝店 / PLAZA / @cosme', summary: '日本平價彩妝天花板，台日韓女生包色首選。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=PLAZA+Shinjuku', done: false, platforms: { threads: 4, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 分享：CANMAKE 日本限定色必收', url: 'https://www.threads.net/search?q=CANMAKE%20日本限定' }] },
+        { id: 'mb-5', name: 'excel 眉筆 / KOSE 定妝噴霧', category: '彩妝品', price: '¥1,595 / ¥1,320', location: '新宿 @cosme / 松本清', summary: '手殘黨零失誤三合一眉筆＋超細緻防水防油定妝噴霧。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, platforms: { threads: 3, x: 2, guide: 2 }, sources: [{ platform: '攻略', title: '日本藥妝必買底妝定妝組', url: 'https://www.google.com/search?q=excel+眉筆+KOSE+定妝噴霧' }] },
+        { id: 'mb-6', name: 'TAKAMI 小藍瓶角質道美容液', category: '保養品', price: '30ml 約 ¥5,500', location: '新宿伊勢丹 / @cosme TOKYO', summary: '水狀質地溫和調理毛孔與粉刺，退稅入手價差超有感。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Isetan+Shinjuku', done: false, highTraffic: true, platforms: { threads: 5, x: 3, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 狂推：TAKAMI 小藍瓶', url: 'https://www.threads.net/search?q=TAKAMI%20小藍瓶' }] },
+        { id: 'mb-7', name: 'LuLuLun EX / PDRN 面膜', category: '保養品', price: '7片約 ¥880 / 28片 ¥2,640', location: '松本清 / 唐吉訶德 / 河口湖限定', summary: '紫盒外泌體爆紅，河口湖還能買富士山限定版！', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Don+Quijote+Shinjuku', done: false, highTraffic: true, platforms: { threads: 5, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 爆紅：LuLuLun 紫盒面膜', url: 'https://www.threads.net/search?q=LuLuLun%20紫盒' }] },
+        { id: 'mb-8', name: 'Quality 1st VC100 面膜', category: '保養品', price: '7片裝 ¥770（含稅）', location: '日本各大藥妝店 / LOFT', summary: '高濃度維他命 C 奈米膠囊精華，敷 3 分鐘提亮超有感。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, platforms: { threads: 4, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 藥妝必掃：金色 VC100 面膜', url: 'https://www.threads.net/search?q=Quality%201st%20面膜' }] },
+        { id: 'mb-9', name: 'Melano CC 高純度維他命C精華', category: '保養品', price: '約 ¥1,210', location: '日本各大藥妝店 / 唐吉訶德', summary: '平價亮白淡斑神器，搭配同系列酵素洗面乳超好用。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sundrug+Shinjuku', done: false, platforms: { threads: 3, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 必買：Melano CC', url: 'https://www.threads.net/search?q=Melano%20CC' }] },
+        { id: 'mb-10', name: 'Yunth 生VC美白安瓶', category: '保養品', price: '28包入 ¥3,960', location: '@cosme / LOFT / 大型藥妝店', summary: '獨立單次包裝新鮮純維他命 C，上臉微溫秒吸收。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=cosme+TOKYO+Harajuku', done: false, platforms: { threads: 4, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 熱議：Yunth 生VC安瓶', url: 'https://www.threads.net/search?q=Yunth%20生VC' }] },
+        { id: 'mb-11', name: 'Curél 潤浸保濕 / suisai 酵素洗顏粉', category: '保養品', price: '¥1,430 / ¥1,980', location: '日本各大藥妝店', summary: '日本冬季乾冷必備溫和保濕潔顏，旅行帶著洗超方便。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, platforms: { threads: 3, x: 1, guide: 2 }, sources: [{ platform: '攻略', title: '日本藥妝萬年回購潔顏榜', url: 'https://www.google.com/search?q=Curel+suisai' }] },
+        { id: 'mb-12', name: 'UHA 味覺糖 鐵＆葉酸軟糖', category: '價差大商品', price: '依藥妝店免稅價', location: '新宿 / 上野各大藥妝店', summary: '超熱銷保健軟糖，葡萄口味好入口，台日價差大必囤。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Shinjuku', done: false, platforms: { threads: 4, x: 1, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 藥妝熱銷：UHA 鐵軟糖', url: 'https://www.threads.net/search?q=UHA%20鐵%20軟糖' }] },
+        { id: 'mb-13', name: 'ReFa 尖尾梳', category: '價差大商品', price: '約 ¥2,970–¥3,800', location: '新宿 Bic Camera / @cosme', summary: '高討論度隨身順髮梳，體積輕巧、抗靜電好梳理，日本買價差明顯。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Bic+Camera+Shinjuku', done: false, platforms: { threads: 3, x: 2, guide: 1 }, sources: [{ platform: 'Threads', title: 'Threads 美妝好物：ReFa 梳', url: 'https://www.threads.net/search?q=ReFa%20梳' }] },
+        { id: 'mb-14', name: '龍角散 / 大正百保能黃金A', category: '保養品', price: '依藥妝店標價', location: '日本各大藥妝店', summary: '富士山跨年冬季乾冷必備護喉與常備感冒藥。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Don+Quijote+Shinjuku', done: false, platforms: { threads: 3, x: 1, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 冬季必備藥妝', url: 'https://www.threads.net/search?q=龍角散+大正百保能' }] },
+        { id: 'mb-15', name: '新宿 牛舌の檸檬', category: '美食餐廳', price: '定食約 ¥2,800–¥3,800', location: '新宿西口步行 5 分鐘（建議訂位）', summary: '外脆內嫩多汁的極厚炭烤牛舌，配山藥泥麥飯超銷魂。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Gyutan+no+Lemon+Shinjuku', done: false, highTraffic: true, platforms: { threads: 6, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 狂推：新宿牛舌の檸檬', url: 'https://www.threads.net/search?q=牛舌の檸檬' }] },
+        { id: 'mb-16', name: '銀座 篝 雞白湯拉麵', category: '美食餐廳', price: '約 ¥1,400–¥1,900', location: '銀座本店 / Echika fit 銀座', summary: '濃郁如法式濃湯的黃金雞白湯，刨上黑松露超驚艷。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ginza+Kagari+Main+Branch', done: false, highTraffic: true, platforms: { threads: 4, x: 3, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 必吃拉麵：銀座篝', url: 'https://www.threads.net/search?q=銀座%20篝' }] },
+        { id: 'mb-17', name: '上野 鴨to蔥', category: '美食餐廳', price: '約 ¥1,100–¥1,450', location: '上野御徒町高架下（10:00–22:30）', summary: '鴨肉與大蔥熬煮清甜高湯，加點迷你親子丼必吃！', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kamo+to+Negi+Ueno', done: false, highTraffic: true, platforms: { threads: 5, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 排隊神店：上野鴨to蔥', url: 'https://www.threads.net/search?q=鴨to蔥' }] },
         { id: 'mb-18', name: '日本橋 海鮮丼 つじ半', category: '美食餐廳', price: '約 ¥1,350–¥2,500', location: '日本橋本店', summary: '堆成小山的海鮮珠寶盒，最後倒入真鯛高湯做茶泡飯。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tsujihan+Nihonbashi', done: false, platforms: { threads: 4, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 東京必吃海鮮丼つじ半', url: 'https://www.threads.net/search?q=つじ半' }] },
         { id: 'mb-19', name: '河口湖 餺飥藏 步成', category: '美食餐廳', price: '約 ¥1,650', location: '富士河口湖町船津 6931', summary: '邊眺望富士山邊吃黃金味噌南瓜餺飥麵，冬天超暖胃。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Houtou+Kura+Funari+Kawaguchiko', done: false, platforms: { threads: 4, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 河口湖必吃餺飥藏步成', url: 'https://www.threads.net/search?q=餺飥藏步成' }] },
         { id: 'mb-20', name: '河口湖 不動茶屋 雲朵店', category: '美食餐廳', price: '約 ¥1,210', location: '東戀路店（白色雲朵建築）', summary: '富士山腳最具代表性的白色建築，在地人也愛的手作餺飥麵。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hoto+Fudo+Higashikoiji', done: false, platforms: { threads: 3, x: 2, guide: 2 }, sources: [{ platform: '攻略', title: '河口湖必拍雲朵建築不動茶屋', url: 'https://www.google.com/search?q=不動茶屋+東戀路店' }] },
         { id: 'mb-21', name: '富士天婦羅 IDATEN', category: '美食餐廳', price: '約 ¥1,400–¥2,000', location: '河口湖站步行 1 分鐘', summary: '現炸香酥富士山大蝦天婦羅丼，車站出來馬上能吃。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Fuji+Tempura+IDATEN', done: false, platforms: { threads: 3, x: 1, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 河口湖站旁排隊天婦羅', url: 'https://www.threads.net/search?q=IDATEN%20河口湖' }] },
-        { id: 'mb-22', name: '富士山造型餅乾（河口湖纜車站旁）', category: '伴手禮', price: '3片 ¥620 / 5片 ¥980', location: '河口湖纜車站旁（10:00–17:00）', summary: '河口湖人氣最高拍照伴手禮，香草、紅茶、草莓與抹茶口味酥脆可愛。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=FUJIYAMA+COOKIE+Kawaguchiko', done: false, platforms: { threads: 4, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 河口湖必買富士山餅乾', url: 'https://www.threads.net/search?q=FUJIYAMA%20COOKIE' }] },
+        { id: 'mb-22', name: '富士山造型餅乾（河口湖纜車站旁）', category: '伴手禮', price: '3片 ¥620 / 5片 ¥980', location: '河口湖纜車站旁（10:00–17:00）', summary: '河口湖人氣最高拍照伴手禮，香草、紅茶、草莓與抹茶口味酥脆可愛。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=FUJIYAMA+COOKIE+Kawaguchiko', done: false, highTraffic: true, platforms: { threads: 4, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 河口湖必買富士山餅乾', url: 'https://www.threads.net/search?q=FUJIYAMA%20COOKIE' }] },
         { id: 'mb-23', name: 'FUJISAN SHOKUPAN 吐司', category: '伴手禮', price: '吐司 ¥800（未稅）', location: '河口湖站步行 5 分鐘（週四休）', summary: '切面呈現藍白富士山造型，使用山梨巨峰葡萄汁與富士山天然水烘焙。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=FUJISAN+SHOKUPAN+Kawaguchiko', done: false, platforms: { threads: 3, x: 2, guide: 3 }, sources: [{ platform: 'Threads', title: 'Threads 脆友推薦藍白富士山吐司', url: 'https://www.threads.net/search?q=FUJISAN%20SHOKUPAN' }] },
-        { id: 'mb-24', name: 'NewYork Perfect Cheese / TOKYO TULIP ROSE', category: '伴手禮', price: '¥842–¥1,296', location: '東京車站 / 新宿 / 成田機場免稅店', summary: '東京兩大排隊伴手禮霸主：起司奶油脆餅與絕美鬱金香花束派。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=NewYork+Perfect+Cheese+Tokyo', done: false, platforms: { threads: 5, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 東京必搶伴手禮雙雄', url: 'https://www.threads.net/search?q=NewYork%20Perfect%20Cheese' }] }
+        { id: 'mb-24', name: 'NewYork Perfect Cheese / TOKYO TULIP ROSE', category: '伴手禮', price: '¥842–¥1,296', location: '東京車站 / 新宿 / 成田機場免稅店', summary: '東京兩大排隊伴手禮霸主：起司奶油脆餅與絕美鬱金香花束派。', mapUrl: 'https://www.google.com/maps/search/?api=1&query=NewYork+Perfect+Cheese+Tokyo', done: false, highTraffic: true, platforms: { threads: 5, x: 2, guide: 2 }, sources: [{ platform: 'Threads', title: 'Threads 東京必搶伴手禮雙雄', url: 'https://www.threads.net/search?q=NewYork%20Perfect%20Cheese' }] }
       ]
     };
   }
@@ -1250,6 +1327,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var packingFilter = 'all';
   var activePackMember = 0;
   var mustBuyFilter = '全部';
+  var mustBuySearch = '';
   var expandedSources = {};
   var confirmCallback = null;
   var toastTimer = null;
@@ -1289,7 +1367,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!merged.itinerary || typeof merged.itinerary !== 'object') {
       merged.itinerary = base.itinerary;
     }
-    if (!Array.isArray(merged.mustBuy)) {
+    if (Array.isArray(merged.mustBuy)) {
+      merged.mustBuy.forEach(function (item) {
+        item.category = mapLegacyCategory(item.category);
+      });
+    } else {
       merged.mustBuy = base.mustBuy;
     }
     return merged;
@@ -1615,10 +1697,49 @@ document.addEventListener('DOMContentLoaded', function () {
       '</div>';
   }
 
-  /* 4. 必買必吃（柔霧透明 Marimekko × GD 花花設計） */
+  /* 4. 必買必吃（柔霧透明 Marimekko × GD 花花設計 + 1.5萬+排行 + 貼網址自動歸類 + 搜尋） */
   function getTotalSrc(item) {
     var p = item.platforms || {};
     return (Number(p.threads) || 0) + (Number(p.x) || 0) + (Number(p.guide) || 0);
+  }
+
+  function detectPlatformFromUrl(url) {
+    var u = String(url || '').toLowerCase();
+    if (u.indexOf('threads.net') !== -1 || u.indexOf('threads.com') !== -1) return 'Threads';
+    if (u.indexOf('x.com') !== -1 || u.indexOf('twitter.com') !== -1) return 'X';
+    return '攻略';
+  }
+
+  function autoClassifyFromTextAndUrl(url, extraText) {
+    var decoded = String(url || '');
+    try { decoded = decodeURIComponent(decoded); } catch (e) {}
+    var hay = (decoded + ' ' + String(extraText || '')).toLowerCase();
+
+    var rules = [
+      { cat: '美食餐廳', keys: ['拉麵', '牛舌', '燒肉', '海鮮', '壽司', '丼', '烏龍', '餺飥', '咖啡', '甜點', '餐廳', '排隊', '必吃', '美食', '吃什麼', '居酒屋', '天婦羅', 'ramen', 'sushi', 'food', 'cafe', 'gyutan', 'restaurant'] },
+      { cat: '伴手禮', keys: ['伴手禮', '手信', '餅乾', '吐司', '禮盒', '巧克力', '蛋糕', '零食', '奶油', '起司', '布丁', '派', 'cookie', 'cheese', 'shokupan', 'omiyage', 'tokyo tulip', 'newyork'] },
+      { cat: '紀念品', keys: ['紀念品', '吊飾', '磁鐵', '御守', '鑰匙圈', '徽章', '公仔', '扭蛋', '富士山杯', '繪馬', '限定周邊', '模型', '貼紙', '明信片', 'keychain', 'magnet', 'omamori', 'gacha', 'souvenir'] },
+      { cat: '彩妝品', keys: ['彩妝', '化妝', '唇膏', '口紅', '粉餅', '粉底', '睫毛膏', '眼影', '腮紅', '眉筆', '臥蠶', '遮瑕', '定妝', '修容', 'kate', 'canmake', 'kissme', 'excel', 'maquillage', 'cosme', 'lip', 'mascara', 'blush'] },
+      { cat: '保養品', keys: ['保養', '藥妝', '面膜', '精華', '美容液', '安瓶', '乳液', '化妝水', '洗顏', '卸妝', '保濕', '防曬', '護唇', '眼藥水', '感冒藥', '龍角散', 'takami', 'lululun', 'melano', 'curel', 'suisai', 'yunth', 'serum', 'mask'] },
+      { cat: '價差大商品', keys: ['價差', '退稅', '免稅', '便宜', '划算', '必囤', '專櫃', '精品', '電器', '吹風機', '離子夾', '尖尾梳', '保健', '軟糖', '合利他命', 'refa', 'dyson', 'panasonic', 'uniqlo', 'gu', 'tax free', 'bic camera'] }
+    ];
+
+    var bestCat = '伴手禮';
+    var bestScore = 0;
+    var bestHits = [];
+
+    for (var i = 0; i < rules.length; i++) {
+      var hits = [];
+      for (var j = 0; j < rules[i].keys.length; j++) {
+        if (hay.indexOf(rules[i].keys[j]) !== -1) hits.push(rules[i].keys[j]);
+      }
+      if (hits.length > bestScore) {
+        bestScore = hits.length;
+        bestCat = rules[i].cat;
+        bestHits = hits;
+      }
+    }
+    return { cat: bestCat, score: bestScore, hits: bestHits };
   }
 
   function getProductSvg(id) {
@@ -1658,14 +1779,51 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function renderMustBuy() {
     var el = document.getElementById('panel-spots');
-    var all = (state.mustBuy || []).slice().sort(function (a, b) { return getTotalSrc(b) - getTotalSrc(a); });
-    var cats = ['全部', '彩妝化妝', '保養藥妝', '美食餐廳', '伴手禮', '已買/已吃'];
-    var list = mustBuyFilter === '全部' ? all : mustBuyFilter === '已買/已吃' ? all.filter(function (x) { return !!x.done; }) : all.filter(function (x) { return x.category === mustBuyFilter; });
+    var all = (state.mustBuy || []).slice().sort(function (a, b) {
+      var diff = getTotalSrc(b) - getTotalSrc(a);
+      if (diff !== 0) return diff;
+      return (b.highTraffic ? 1 : 0) - (a.highTraffic ? 1 : 0);
+    });
+    var cats = ['全部', '美食餐廳', '伴手禮', '紀念品', '彩妝品', '保養品', '價差大商品', '已買/已吃'];
+    var filtered = mustBuyFilter === '全部'
+      ? all
+      : mustBuyFilter === '已買/已吃'
+        ? all.filter(function (x) { return !!x.done; })
+        : all.filter(function (x) { return x.category === mustBuyFilter; });
+
+    var q = mustBuySearch.trim().toLowerCase();
+    if (q) {
+      filtered = filtered.filter(function (x) {
+        var srcText = (x.sources || []).map(function (s) { return s.title || ''; }).join(' ');
+        return ((x.name || '') + ' ' + (x.category || '') + ' ' + (x.location || '') + ' ' + (x.summary || '') + ' ' + srcText).toLowerCase().indexOf(q) !== -1;
+      });
+    }
+
+    var totalMatched = filtered.length;
+    var list = filtered.slice(0, MAX_PER_CAT);
+    var searchTopic = mustBuySearch.trim() || (mustBuyFilter !== '全部' && mustBuyFilter !== '已買/已吃' ? '東京 富士山 ' + mustBuyFilter : '東京 富士山 必買必吃 2026');
+    var qEnc = encodeURIComponent(searchTopic);
 
     el.innerHTML =
-      '<div class="section-head"><div class="section-title-wrap"><div class="section-badge" style="background:#E84A3A;color:#fff;border-color:#26201B;">🛍</div><div><h2 class="section-title">必買必吃 &amp; 藥妝排行</h2><p class="section-sub">點照片開啟「現場採買／點餐大字卡」</p></div></div></div>' +
+      '<div class="section-head"><div class="section-title-wrap"><div class="section-badge" style="background:#E84A3A;color:#fff;border-color:#26201B;">🛍</div><div><h2 class="section-title">必買必吃 &amp; 藥妝排行</h2><p class="section-sub">1.5萬+流量推薦自動排名・每分類最多 ' + MAX_PER_CAT + ' 個</p></div></div></div>' +
+      '<div class="mb-tools-box">' +
+        '<div class="mb-tool-row">' +
+          '<input id="mb-search" class="mb-tool-input" value="' + esc(mustBuySearch) + '" placeholder="🔍 搜尋想買／想吃的商品或店名...">' +
+          (mustBuySearch ? '<button type="button" class="mb-tool-btn" data-mb-clear-search="1">清除</button>' : '') +
+        '</div>' +
+        '<div class="mb-quick-links">' +
+          '<span>一鍵查平台：</span>' +
+          '<a class="mb-quick-pill" href="https://www.threads.net/search?q=' + qEnc + '" target="_blank" rel="noopener">🧵 Threads</a>' +
+          '<a class="mb-quick-pill" href="https://x.com/search?q=' + qEnc + '&amp;f=top" target="_blank" rel="noopener">𝕏 熱門</a>' +
+          '<a class="mb-quick-pill" href="https://www.google.com/search?q=' + qEnc + '" target="_blank" rel="noopener">🔎 攻略</a>' +
+        '</div>' +
+        '<div class="mb-tool-row" style="padding-top:4px;border-top:1px dashed rgba(38,32,27,0.14);">' +
+          '<input id="mb-paste-url" class="mb-tool-input" type="url" placeholder="🔗 貼上 Threads / X / 攻略文章網址自動歸類...">' +
+          '<button type="button" class="mb-tool-btn is-accent" data-mb-analyze-url="1">✨ 自動歸類</button>' +
+        '</div>' +
+      '</div>' +
       '<div class="mb-header-bar">' +
-        '<span style="font-size:11px;font-weight:700;color:#574B42;">手動更新：<strong style="color:#26201B;">' + esc(state.mustBuyUpdatedAt) + '</strong></span>' +
+        '<span style="font-size:11px;font-weight:700;color:#574B42;">手動更新：<strong style="color:#26201B;">' + esc(state.mustBuyUpdatedAt) + '</strong>・共 ' + list.length + (totalMatched > MAX_PER_CAT ? '/' + totalMatched : '') + ' 筆（上限 ' + MAX_PER_CAT + '）</span>' +
         '<div style="display:flex;gap:6px;">' +
           '<button type="button" class="nb-btn" style="min-height:36px;padding:0 11px;font-size:11px;border-radius:999px;background:#26201B;color:#FFF;border-color:#26201B;" data-mb-refresh="1">↻ 手動更新排名</button>' +
           '<button type="button" class="nb-btn nb-btn-primary" style="min-height:36px;padding:0 11px;font-size:11px;border-radius:999px;background:#E84A3A;border-color:#26201B;" data-mb-add="1">+ 新增推薦</button>' +
@@ -1673,7 +1831,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '</div>' +
       '<div class="filter-scroll">' + cats.map(function (c) { return '<button type="button" class="filter-chip' + (mustBuyFilter === c ? ' is-active' : '') + '" data-mb-filter="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
       '<div class="stack-sm">' +
-        (list.length === 0 ? '<div class="empty-state">這個分類目前還沒有項目</div>' : list.map(function (item, idx) {
+        (list.length === 0 ? '<div class="empty-state">找不到符合條件的推薦，可點上方「一鍵查平台」後貼上網址自動歸類！</div>' : list.map(function (item, idx) {
           var rank = idx + 1, rkCls = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : 'rank-other';
           var p = item.platforms || {}, total = getTotalSrc(item), isExp = !!expandedSources[item.id], origIdx = state.mustBuy.indexOf(item);
           var mapHref = item.mapUrl || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.name));
@@ -1682,7 +1840,7 @@ document.addEventListener('DOMContentLoaded', function () {
               '<button type="button" class="mb-thumb-btn" data-open-lb="' + item.id + '" aria-label="開啟現場採買卡">' + renderThumb(item) + '<span class="mb-zoom-badge">🔍</span></button>' +
               '<div class="mb-info">' +
                 '<div class="mb-title-row"><span class="rank-badge ' + rkCls + '">' + rank + '</span><h3 class="mb-name' + (item.done ? ' is-done' : '') + '">' + esc(item.name) + '</h3></div>' +
-                '<div class="mb-tags"><span class="mb-tag">' + esc(item.category) + '</span>' + (p.threads ? '<span class="mb-tag">Threads ×' + p.threads + '</span>' : '') + (p.x ? '<span class="mb-tag mb-tag-x">X ×' + p.x + '</span>' : '') + (p.guide ? '<span class="mb-tag mb-tag-guide">攻略 ×' + p.guide + '</span>' : '') + '</div>' +
+                '<div class="mb-tags"><span class="mb-tag">' + esc(item.category) + '</span>' + (item.highTraffic ? '<span class="mb-tag mb-tag-hot">🔥 1.5萬+</span>' : '') + (p.threads ? '<span class="mb-tag">Threads ×' + p.threads + '</span>' : '') + (p.x ? '<span class="mb-tag mb-tag-x">X ×' + p.x + '</span>' : '') + (p.guide ? '<span class="mb-tag mb-tag-guide">攻略 ×' + p.guide + '</span>' : '') + '</div>' +
                 '<div class="mb-rec-count">👥 ' + total + ' 個來源推薦</div>' +
                 (item.price ? '<span class="mb-price">' + esc(item.price) + '</span>' : '') +
                 (item.location ? '<p class="mb-loc">📍 ' + esc(item.location) + '</p>' : '') +
@@ -1788,21 +1946,33 @@ document.addEventListener('DOMContentLoaded', function () {
     openOverlay('overlay-edit');
   }
 
-  function openMustBuyAddModal() {
-    document.getElementById('edit-header').innerHTML = '<h3 style="margin:0;font-size:17px;font-weight:900;">新增推薦項目</h3>';
+  function openMustBuyAddModal(prefill) {
+    var pre = prefill || {};
+    var defCat = pre.category || '美食餐廳';
+    var defPlat = pre.platform || 'Threads';
+    var hintHtml = pre.hint ? '<div style="font-size:11px;font-weight:800;color:#B91C1C;background:#FEE2E2;border:1px solid #FCA5A5;border-radius:10px;padding:6px 10px;">' + esc(pre.hint) + '</div>' : '';
+
+    document.getElementById('edit-header').innerHTML = '<h3 style="margin:0;font-size:17px;font-weight:900;">' + (pre.sourceUrl ? '貼網址自動歸類・確認推薦' : '新增推薦項目') + '</h3>';
     document.getElementById('edit-body').innerHTML =
       '<form id="form-mb-add" class="stack-sm">' +
-        '<div><label class="field-label">名稱 *</label><input name="name" class="nb-input" required></div>' +
+        hintHtml +
+        '<div><label class="field-label">商品／店家名稱 *（若已有同名會自動累加推薦數）</label><input id="mb-add-name" name="name" class="nb-input" required value="' + esc(pre.name || '') + '" placeholder="例如：新宿 一蘭拉麵、KATE 唇膏"></div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
-          '<div><label class="field-label">分類</label><select name="category" class="nb-input"><option>彩妝化妝</option><option>保養藥妝</option><option>美食餐廳</option><option>伴手禮</option></select></div>' +
-          '<div><label class="field-label">來源平台</label><select name="platform" class="nb-input"><option>Threads</option><option>X</option><option>攻略</option></select></div>' +
+          '<div><label class="field-label">自動歸類（可手動調整）</label><select id="mb-add-cat" name="category" class="nb-input">' +
+            MUST_BUY_CATS.map(function (c) { return '<option value="' + c + '"' + (c === defCat ? ' selected' : '') + '>' + c + '</option>'; }).join('') +
+          '</select></div>' +
+          '<div><label class="field-label">來源平台</label><select name="platform" class="nb-input">' +
+            ['Threads', 'X', '攻略'].map(function (p) { return '<option value="' + p + '"' + (p === defPlat ? ' selected' : '') + '>' + p + '</option>'; }).join('') +
+          '</select></div>' +
         '</div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
           '<div><label class="field-label">推薦數</label><input name="count" type="number" min="1" value="1" class="nb-input"></div>' +
-          '<div><label class="field-label">參考價格</label><input name="price" class="nb-input"></div>' +
+          '<div><label class="field-label">參考價格</label><input name="price" class="nb-input" placeholder="例如 ¥1,540"></div>' +
         '</div>' +
-        '<div><label class="field-label">地點／營業時間</label><input name="location" class="nb-input"></div>' +
-        '<div><label class="field-label">特色摘要</label><textarea name="summary" rows="2" class="nb-input"></textarea></div>' +
+        '<div><label class="field-label">文章／貼文網址（選填）</label><input id="mb-add-url" name="sourceUrl" type="url" class="nb-input" value="' + esc(pre.sourceUrl || '') + '" placeholder="https://..."></div>' +
+        '<div><label class="field-label">地點／營業時間</label><input name="location" class="nb-input" placeholder="新宿 / 河口湖..."></div>' +
+        '<div><label class="field-label">特色摘要（輸入關鍵字會即時自動歸類）</label><textarea id="mb-add-summary" name="summary" rows="2" class="nb-input" placeholder="可貼上文章重點或推薦理由...">' + esc(pre.summary || '') + '</textarea></div>' +
+        '<label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#B91C1C;"><input type="checkbox" name="highTraffic"' + (pre.highTraffic ? ' checked' : '') + ' style="width:16px;height:16px;"> 🔥 此篇貼文流量超過 1.5 萬（優先排在前面）</label>' +
         '<button type="submit" class="nb-btn nb-btn-primary" style="width:100%;min-height:46px;">新增並重新排名</button>' +
       '</form>';
     openOverlay('overlay-edit');
@@ -1890,13 +2060,26 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       /* 必買必吃 */
+      if (t.closest('[data-mb-clear-search]')) { mustBuySearch = ''; renderMustBuy(); return; }
+      if (t.closest('[data-mb-analyze-url]')) {
+        var urlInp = document.getElementById('mb-paste-url');
+        var rawUrl = urlInp ? urlInp.value.trim() : '';
+        if (!rawUrl) { showToast('請先貼上文章或貼文網址'); if (urlInp) urlInp.focus(); return; }
+        var plat = detectPlatformFromUrl(rawUrl);
+        var cls = autoClassifyFromTextAndUrl(rawUrl, mustBuySearch);
+        var hint = cls.score > 0
+          ? '✨ 已自動辨識來源「' + plat + '」，並歸類為「' + cls.cat + '」（命中關鍵字：' + cls.hits.slice(0, 3).join('、') + '）'
+          : '✨ 已辨識來源「' + plat + '」；請填寫商品名稱或摘要，系統會再幫你自動歸類';
+        openMustBuyAddModal({ sourceUrl: rawUrl, platform: plat, category: cls.cat, hint: hint, highTraffic: true });
+        return;
+      }
       if (t.closest('[data-mb-refresh]')) {
         var now = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
         state.mustBuyUpdatedAt = now.getFullYear() + '/' + pad(now.getMonth() + 1) + '/' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
         saveState('↻ 已更新排名');
         return;
       }
-      if (t.closest('[data-mb-add]')) { openMustBuyAddModal(); return; }
+      if (t.closest('[data-mb-add]')) { openMustBuyAddModal({}); return; }
       var mbf = t.closest('[data-mb-filter]');
       if (mbf) { mustBuyFilter = mbf.getAttribute('data-mb-filter'); renderMustBuy(); return; }
       var mbs = t.closest('[data-toggle-src]');
@@ -1943,11 +2126,24 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.addEventListener('input', function (e) {
     try {
-      if (e.target && e.target.id === 'it-search') {
+      var id = e.target && e.target.id;
+      if (id === 'it-search') {
         itinerarySearch = e.target.value;
         renderItinerary();
         var inp = document.getElementById('it-search');
         if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+      } else if (id === 'mb-search') {
+        mustBuySearch = e.target.value;
+        renderMustBuy();
+        var mInp = document.getElementById('mb-search');
+        if (mInp) { mInp.focus(); mInp.setSelectionRange(mInp.value.length, mInp.value.length); }
+      } else if (id === 'mb-add-name' || id === 'mb-add-summary' || id === 'mb-add-url') {
+        var nameVal = (document.getElementById('mb-add-name') || {}).value || '';
+        var sumVal = (document.getElementById('mb-add-summary') || {}).value || '';
+        var urlVal = (document.getElementById('mb-add-url') || {}).value || '';
+        var autoRes = autoClassifyFromTextAndUrl(urlVal, nameVal + ' ' + sumVal);
+        var catSel = document.getElementById('mb-add-cat');
+        if (catSel && autoRes.score > 0) catSel.value = autoRes.cat;
       }
     } catch (err) {}
   });
@@ -2059,19 +2255,53 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
       if (form.id === 'form-mb-add') {
-        var mname = String(fd.get('name') || '').trim(), mcat = String(fd.get('category') || '彩妝化妝');
-        var mplat = String(fd.get('platform') || 'Threads'), mcnt = Math.max(1, parseInt(fd.get('count'), 10) || 1);
+        var mname = String(fd.get('name') || '').trim();
+        var mcat = String(fd.get('category') || '美食餐廳');
+        var mplat = String(fd.get('platform') || 'Threads');
+        var mcnt = Math.max(1, parseInt(fd.get('count'), 10) || 1);
+        var murl = String(fd.get('sourceUrl') || '').trim() || ('https://www.google.com/search?q=' + encodeURIComponent(mname));
+        var mhot = !!fd.get('highTraffic');
+
+        // 若已有相同商品名稱，自動合併來源並累加推薦數
+        var existIdx = -1;
+        for (var ei = 0; ei < state.mustBuy.length; ei++) {
+          if (String(state.mustBuy[ei].name || '').trim().toLowerCase() === mname.toLowerCase()) {
+            existIdx = ei;
+            break;
+          }
+        }
+        if (existIdx >= 0) {
+          var ex = state.mustBuy[existIdx];
+          if (!ex.platforms) ex.platforms = { threads: 0, x: 0, guide: 0 };
+          if (mplat === 'Threads') ex.platforms.threads = (Number(ex.platforms.threads) || 0) + mcnt;
+          else if (mplat === 'X') ex.platforms.x = (Number(ex.platforms.x) || 0) + mcnt;
+          else ex.platforms.guide = (Number(ex.platforms.guide) || 0) + mcnt;
+          if (!Array.isArray(ex.sources)) ex.sources = [];
+          ex.sources.unshift({ platform: mplat, title: mplat + ' 新增推薦：' + mname, url: murl });
+          if (mhot) ex.highTraffic = true;
+          closeOverlay('overlay-edit');
+          saveState('🔥 已合併來源並提升排名！');
+          return;
+        }
+
+        // 檢查該分類是否已達 150 個上限
+        var catCount = state.mustBuy.filter(function (it) { return it.category === mcat; }).length;
+        if (catCount >= MAX_PER_CAT) {
+          showToast('「' + mcat + '」分類已達 ' + MAX_PER_CAT + ' 個上限');
+          return;
+        }
+
         var pObj = { threads: 0, x: 0, guide: 0 };
         if (mplat === 'Threads') pObj.threads = mcnt; else if (mplat === 'X') pObj.x = mcnt; else pObj.guide = mcnt;
         state.mustBuy.push({
           id: uid('mb'), name: mname, category: mcat, price: String(fd.get('price') || '').trim(),
           location: String(fd.get('location') || '').trim(), summary: String(fd.get('summary') || '').trim(),
           mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mname),
-          done: false, platforms: pObj,
-          sources: [{ platform: mplat, title: mplat + ' 新增推薦：' + mname, url: 'https://www.google.com/search?q=' + encodeURIComponent(mname) }]
+          done: false, highTraffic: mhot, platforms: pObj,
+          sources: [{ platform: mplat, title: mplat + ' 新增推薦：' + mname, url: murl }]
         });
         closeOverlay('overlay-edit');
-        saveState('🎉 已新增推薦並重新排名！');
+        saveState('🎉 已自動歸類至「' + mcat + '」並重新排名！');
         return;
       }
     } catch (err) { console.error(err); }
