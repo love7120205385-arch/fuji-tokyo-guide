@@ -1,4 +1,4 @@
-l<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -35,20 +35,19 @@ l<!DOCTYPE html>
     padding: 0;
     width: 100%;
     min-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
+    touch-action: manipulation;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
     line-height: 1.5;
     transition: background-color 0.28s ease, color 0.28s ease;
-  }
-  html {
-    overflow-x: clip;
   }
 
   body {
     padding-bottom: calc(56px + env(safe-area-inset-bottom));
     background-color: #F4F4F5;
     color: #111111;
-    overflow-x: clip;
   }
 
   /* =========================================================
@@ -1543,7 +1542,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<div class="hud-card scroll-reveal is-visible">' +
         '<span class="hud-tag">東京新宿・4晚・01/01 – 01/05</span>' +
         '<h3 class="hud-route">T4U Shinjyuku</h3>' +
-        '<a class="hud-map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=1-ch%C5%8Dme-1+%C5%8Ckubo%2C+Shinjuku+City%2C+Tokyo+169-0072+%E6%97%A5%E6%9C%AC" target="_blank" rel="noopener">📍 開啟 Google Maps</a>' +
+        '<a class="hud-map-btn" href="https://maps.app.goo.gl/4b3uCfoofyZ5Y2vF6?g_st=ic" target="_blank" rel="noopener">📍 開啟 Google Maps</a>' +
       '</div>';
     if (activeTab === 'flights') initFlightScrollReveal();
   }
