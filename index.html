@@ -106,6 +106,47 @@
     font-family: inherit;
     touch-action: manipulation;
   }
+  /* 防止手機（iOS Safari / LINE 內建瀏覽器）輸入文字時自動放大網頁 */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+  /* 遊戲音效開關鈕 */
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .sfx-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1.5px solid rgba(59, 40, 30, 0.25);
+    background: rgba(255, 255, 255, 0.9);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform 0.08s ease;
+  }
+  .sfx-btn:active { transform: scale(0.9); }
+  .sfx-btn.is-muted { opacity: 0.45; }
+  body[data-active-tab="flights"] .sfx-btn {
+    border-color: #18181B;
+    background: #FFFFFF;
+  }
+  body[data-active-tab="packing"] .sfx-btn {
+    border-color: #EA580C;
+    background: #FFF7ED;
+  }
+  .mb-tool-btn.is-threads {
+    background: #111111;
+    border-color: #111111;
+    color: #FFFFFF;
+  }
   button, a { cursor: pointer; }
   a { color: inherit; text-decoration: none; }
 
@@ -1159,11 +1200,14 @@
             <p class="brand-sub">2026.12.30 – 2027.01.05・7人</p>
           </div>
         </div>
-        <!-- 雲端同步狀態膠囊 -->
-        <span id="sync-pill" class="sync-pill is-offline" aria-live="polite">
-          <span class="sync-dot"></span>
-          <span id="sync-text">離線快取中</span>
-        </span>
+        <div class="header-right">
+          <button type="button" id="sfx-toggle" class="sfx-btn" title="遊戲按鍵音效開關" aria-label="切換遊戲按鍵音效">🔊</button>
+          <!-- 雲端同步狀態膠囊 -->
+          <span id="sync-pill" class="sync-pill is-offline" aria-live="polite">
+            <span class="sync-dot"></span>
+            <span id="sync-text">離線快取中</span>
+          </span>
+        </div>
       </div>
 
       <!-- 頂部 4 等分膠囊導覽列 -->
@@ -1334,6 +1378,83 @@ document.addEventListener('DOMContentLoaded', function () {
   var hudObserver = null;
   var isComposing = false;
 
+  /* 遊戲按鍵音效引擎（純原生 Web Audio API，零外部音檔） */
+  var SFX_KEY = 'fuji_tokyo_sfx_enabled_v1';
+  var sfxEnabled = true;
+  try {
+    var savedSfx = localStorage.getItem(SFX_KEY);
+    if (savedSfx === '0') sfxEnabled = false;
+  } catch (e) {}
+  var audioCtx = null;
+  function getAudioCtx() {
+    try {
+      if (!audioCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (e) {}
+    return audioCtx;
+  }
+  function playTone(freq, endFreq, duration, type, gainVal, delay) {
+    try {
+      if (!sfxEnabled) return;
+      var ctx = getAudioCtx();
+      if (!ctx) return;
+      var now = ctx.currentTime + (delay || 0);
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = type || 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      if (endFreq && endFreq !== freq) {
+        osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+      }
+      gain.gain.setValueAtTime(gainVal || 0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    } catch (e) {}
+  }
+  function playSfx(kind) {
+    if (!sfxEnabled) return;
+    if (kind === 'tab') {
+      playTone(520, 680, 0.06, 'triangle', 0.07, 0);
+    } else if (kind === 'check') {
+      playTone(880, 880, 0.07, 'sine', 0.08, 0);
+      playTone(1320, 1320, 0.14, 'sine', 0.08, 0.06);
+    } else if (kind === 'success') {
+      playTone(523.25, 523.25, 0.07, 'triangle', 0.08, 0);
+      playTone(659.25, 659.25, 0.07, 'triangle', 0.08, 0.06);
+      playTone(783.99, 1046.5, 0.16, 'triangle', 0.09, 0.12);
+    } else if (kind === 'delete') {
+      playTone(300, 150, 0.11, 'sawtooth', 0.05, 0);
+    } else {
+      playTone(440, 520, 0.045, 'triangle', 0.055, 0);
+    }
+  }
+  function updateSfxBtn() {
+    var b = document.getElementById('sfx-toggle');
+    if (!b) return;
+    b.textContent = sfxEnabled ? '🔊' : '🔇';
+    b.classList.toggle('is-muted', !sfxEnabled);
+  }
+  function launchThreadsSearch() {
+    var inp = document.getElementById('mb-search');
+    var kw = (inp ? inp.value : mustBuySearch).trim();
+    if (!kw) {
+      showToast('請輸入想搜尋的關鍵字，例如：東京新宿宵夜');
+      if (inp) inp.focus();
+      return;
+    }
+    mustBuySearch = kw;
+    updateMustBuyResults();
+    var targetUrl = 'https://www.threads.net/search?q=' + encodeURIComponent(kw + ' 推薦');
+    showToast('🧵 正在開啟 Threads 搜尋：「' + kw + '」');
+    try { window.open(targetUrl, '_blank', 'noopener'); } catch (e) {}
+  }
+
   /* 雲端同步控制 */
   var cloudSaveFn = null;
   var cloudUploadImageFn = null;
@@ -1394,7 +1515,10 @@ document.addEventListener('DOMContentLoaded', function () {
   function saveState(msg) {
     persistLocal();
     renderAll();
-    if (msg) showToast(msg);
+    if (msg) {
+      showToast(msg);
+      if (msg.indexOf('✅') !== -1 || msg.indexOf('🎉') !== -1 || msg.indexOf('🔥') !== -1) playSfx('success');
+    }
     if (!isApplyingRemote && typeof cloudSaveFn === 'function') {
       cloudSaveFn(state);
     }
@@ -1823,10 +1947,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (clearBtn) clearBtn.style.display = mustBuySearch ? '' : 'none';
 
     var quickEl = document.getElementById('mb-quick-links');
+    var qRecEnc = encodeURIComponent(searchTopic + ' 推薦');
     if (quickEl) {
       quickEl.innerHTML =
-        '<span>一鍵查平台：</span>' +
-        '<a class="mb-quick-pill" href="https://www.threads.net/search?q=' + qEnc + '" target="_blank" rel="noopener">🧵 Threads</a>' +
+        '<span>一鍵直達：</span>' +
+        '<a class="mb-quick-pill" href="https://www.threads.net/search?q=' + qRecEnc + '" target="_blank" rel="noopener">🔥 Threads 常推薦</a>' +
         '<a class="mb-quick-pill" href="https://x.com/search?q=' + qEnc + '&amp;f=top" target="_blank" rel="noopener">𝕏 熱門</a>' +
         '<a class="mb-quick-pill" href="https://www.google.com/search?q=' + qEnc + '" target="_blank" rel="noopener">🔎 攻略</a>';
     }
@@ -1888,7 +2013,8 @@ document.addEventListener('DOMContentLoaded', function () {
       '<div class="section-head"><div class="section-title-wrap"><div class="section-badge" style="background:#E84A3A;color:#fff;border-color:#26201B;">🛍</div><div><h2 class="section-title">必買必吃 &amp; 藥妝排行</h2><p class="section-sub">1.5萬+流量推薦自動排名・每分類最多 ' + MAX_PER_CAT + ' 個</p></div></div></div>' +
       '<div class="mb-tools-box">' +
         '<div class="mb-tool-row">' +
-          '<input id="mb-search" class="mb-tool-input" type="search" value="' + esc(mustBuySearch) + '" placeholder="🔍 搜尋想買／想吃的商品或店名..." autocomplete="off">' +
+          '<input id="mb-search" class="mb-tool-input" type="search" value="' + esc(mustBuySearch) + '" placeholder="🧵 搜尋 Threads（例：東京新宿宵夜）" autocomplete="off" enterkeyhint="search">' +
+          '<button type="button" class="mb-tool-btn is-threads" data-mb-threads-search="1">🧵 搜 Threads</button>' +
           '<button type="button" id="mb-clear-btn" class="mb-tool-btn" data-mb-clear-search="1" style="display:' + (mustBuySearch ? '' : 'none') + ';">清除</button>' +
         '</div>' +
         '<div id="mb-quick-links" class="mb-quick-links"></div>' +
@@ -2033,13 +2159,23 @@ document.addEventListener('DOMContentLoaded', function () {
       var t = e.target;
       if (!t || !t.closest) return;
 
+      if (t.closest('#sfx-toggle')) {
+        sfxEnabled = !sfxEnabled;
+        try { localStorage.setItem(SFX_KEY, sfxEnabled ? '1' : '0'); } catch (err2) {}
+        updateSfxBtn();
+        if (sfxEnabled) playSfx('check');
+        showToast(sfxEnabled ? '🔊 已開啟遊戲按鍵音效' : '🔇 已靜音');
+        return;
+      }
+
       var tabBtn = t.closest('[data-tab]');
-      if (tabBtn) { switchTab(tabBtn.getAttribute('data-tab')); return; }
+      if (tabBtn) { playSfx('tab'); switchTab(tabBtn.getAttribute('data-tab')); return; }
 
       var closeBtn = t.closest('[data-close]');
       if (closeBtn) { closeOverlay(closeBtn.getAttribute('data-close')); return; }
 
       if (t.closest('#btn-confirm-ok')) {
+        playSfx('delete');
         if (typeof confirmCallback === 'function') confirmCallback();
         confirmCallback = null;
         closeOverlay('overlay-confirm');
@@ -2048,7 +2184,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       /* 每日行程 */
       var dayBtn = t.closest('[data-day-id]');
-      if (dayBtn) { activeDayId = dayBtn.getAttribute('data-day-id'); itinerarySearch = ''; renderItinerary(); return; }
+      if (dayBtn) { playSfx('tap'); activeDayId = dayBtn.getAttribute('data-day-id'); itinerarySearch = ''; renderItinerary(); return; }
       if (t.closest('[data-add-it]')) { openQuestModal(null); return; }
       var editIt = t.closest('[data-edit-it]');
       if (editIt) { openQuestModal(parseInt(editIt.getAttribute('data-edit-it'), 10)); return; }
@@ -2087,9 +2223,9 @@ document.addEventListener('DOMContentLoaded', function () {
       /* 行李準備（切換成員 + 勾選個人項目） */
       if (t.closest('[data-open-members]')) { openMembersModal(); return; }
       var pks = t.closest('[data-pk-select-member]');
-      if (pks) { activePackMember = parseInt(pks.getAttribute('data-pk-select-member'), 10); renderPacking(); return; }
+      if (pks) { playSfx('tap'); activePackMember = parseInt(pks.getAttribute('data-pk-select-member'), 10); renderPacking(); return; }
       var pkf = t.closest('[data-pk-filter]');
-      if (pkf) { packingFilter = pkf.getAttribute('data-pk-filter'); renderPacking(); return; }
+      if (pkf) { playSfx('tap'); packingFilter = pkf.getAttribute('data-pk-filter'); renderPacking(); return; }
       var pkm = t.closest('[data-pk-mem]');
       if (pkm) {
         var parts = pkm.getAttribute('data-pk-mem').split(':');
@@ -2097,6 +2233,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (state.packing[pi]) {
           if (!Array.isArray(state.packing[pi].checks)) state.packing[pi].checks = getEmptyChecks();
           state.packing[pi].checks[mi] = !state.packing[pi].checks[mi];
+          playSfx(state.packing[pi].checks[mi] ? 'check' : 'tap');
           saveState('');
         }
         return;
@@ -2109,7 +2246,13 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       /* 必買必吃 */
+      if (t.closest('[data-mb-threads-search]')) {
+        playSfx('tab');
+        launchThreadsSearch();
+        return;
+      }
       if (t.closest('[data-mb-clear-search]')) {
+        playSfx('tap');
         mustBuySearch = '';
         var sInp = document.getElementById('mb-search');
         if (sInp) { sInp.value = ''; sInp.focus(); }
@@ -2136,13 +2279,17 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       if (t.closest('[data-mb-add]')) { openMustBuyAddModal({}); return; }
       var mbf = t.closest('[data-mb-filter]');
-      if (mbf) { mustBuyFilter = mbf.getAttribute('data-mb-filter'); updateMustBuyResults(); return; }
+      if (mbf) { playSfx('tap'); mustBuyFilter = mbf.getAttribute('data-mb-filter'); updateMustBuyResults(); return; }
       var mbs = t.closest('[data-toggle-src]');
       if (mbs) { var sid = mbs.getAttribute('data-toggle-src'); expandedSources[sid] = !expandedSources[sid]; updateMustBuyResults(); return; }
       var mbd = t.closest('[data-mb-done]');
       if (mbd) {
         var mi2 = parseInt(mbd.getAttribute('data-mb-done'), 10);
-        if (state.mustBuy[mi2]) { state.mustBuy[mi2].done = !state.mustBuy[mi2].done; saveState(state.mustBuy[mi2].done ? '🎉 已標記為已買！' : '已取消標記'); }
+        if (state.mustBuy[mi2]) {
+          state.mustBuy[mi2].done = !state.mustBuy[mi2].done;
+          playSfx(state.mustBuy[mi2].done ? 'check' : 'tap');
+          saveState(state.mustBuy[mi2].done ? '🎉 已標記為已買！' : '已取消標記');
+        }
         return;
       }
       var mbdel = t.closest('[data-mb-del]');
@@ -2177,6 +2324,15 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
     } catch (err) { console.error(err); }
+  });
+
+  /* 必買必吃搜尋框按 Enter 直接開啟 Threads 搜尋 */
+  document.addEventListener('keydown', function (e) {
+    if (e.target && e.target.id === 'mb-search' && e.key === 'Enter' && !isComposing && !e.isComposing) {
+      e.preventDefault();
+      playSfx('tab');
+      launchThreadsSearch();
+    }
   });
 
   /* 中文輸入法 (IME 注音 / 拼音) 組合事件防護 */
@@ -2381,6 +2537,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   try {
     loadState();
+    updateSfxBtn();
     closeAllOverlays();
     renderAll();
     switchTab('flights');
