@@ -1832,7 +1832,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '<span>' + esc(opts.date) + '</span>' +
       '</div>' +
       '<div class="ticket-body">' +
-        '<span class="ticket-group-badge">👥 ' + esc(opts.group) + '</span>' +
+
         '<div class="ticket-route-row">' +
           '<div class="ticket-port">' +
             '<div class="ticket-code">' + esc(opts.fromCode) + '</div>' +
@@ -1863,22 +1863,25 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var fujiVillaSvg =
       '<svg viewBox="0 0 600 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
-        '<defs><linearGradient id="fujiSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E4E4E7"/><stop offset="100%" stop-color="#FFFFFF"/></linearGradient></defs>' +
+        '<defs>' +
+          '<linearGradient id="fujiSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="65%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#FEF9C3"/></linearGradient>' +
+          '<linearGradient id="fujiBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>' +
+        '</defs>' +
         '<rect width="600" height="160" fill="url(#fujiSky)"/>' +
-        '<circle cx="485" cy="40" r="20" fill="#18181B" opacity="0.1"/>' +
-        '<ellipse cx="145" cy="38" rx="34" ry="10" fill="#FFFFFF" opacity="0.9"/>' +
-        '<ellipse cx="165" cy="34" rx="22" ry="9" fill="#FFFFFF" opacity="0.95"/>' +
-        '<path d="M120 128 L272 28 Q300 14 328 28 L480 128 Z" fill="#27272A"/>' +
+        '<circle cx="495" cy="40" r="22" fill="#FBBF24"/>' +
+        '<ellipse cx="145" cy="38" rx="34" ry="10" fill="#FFFFFF" opacity="0.95"/>' +
+        '<ellipse cx="165" cy="34" rx="22" ry="9" fill="#FFFFFF" opacity="0.98"/>' +
+        '<path d="M115 128 L272 28 Q300 14 328 28 L485 128 Z" fill="url(#fujiBody)"/>' +
         '<path d="M236 52 L272 28 Q300 14 328 28 L364 52 L344 62 L326 50 L300 66 L274 50 L256 62 Z" fill="#FFFFFF"/>' +
-        '<rect x="0" y="128" width="600" height="32" fill="#D4D4D8"/>' +
-        '<path d="M0 128 Q150 120 300 128 T600 128 L600 160 L0 160 Z" fill="#E4E4E7"/>' +
-        '<g transform="translate(68,94)">' +
-          '<polygon points="0,34 38,6 76,34" fill="#18181B"/>' +
-          '<rect x="10" y="34" width="56" height="24" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>' +
-          '<rect x="20" y="42" width="14" height="10" fill="#3F3F46"/>' +
-          '<rect x="44" y="40" width="12" height="18" fill="#18181B"/>' +
+        '<rect x="0" y="128" width="600" height="32" fill="#86EFAC"/>' +
+        '<path d="M0 128 Q150 120 300 128 T600 128 L600 160 L0 160 Z" fill="#4ADE80"/>' +
+        '<g transform="translate(64,94)">' +
+          '<polygon points="0,34 38,6 76,34" fill="#B45309"/>' +
+          '<rect x="10" y="34" width="56" height="24" fill="#FFFBEB" stroke="#78350F" stroke-width="2"/>' +
+          '<rect x="20" y="42" width="14" height="10" fill="#38BDF8"/>' +
+          '<rect x="44" y="40" width="12" height="18" fill="#92400E"/>' +
         '</g>' +
-        '<g transform="translate(490,98)" fill="#18181B">' +
+        '<g transform="translate(490,98)" fill="#15803D">' +
           '<polygon points="10,30 22,0 34,30"/>' +
           '<polygon points="28,30 38,8 48,30"/>' +
         '</g>' +
@@ -1886,66 +1889,39 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var tokyoTowerSvg =
       '<svg viewBox="0 0 600 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
-        '<defs><linearGradient id="tokyoSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#18181B"/><stop offset="100%" stop-color="#3F3F46"/></linearGradient></defs>' +
+        '<defs>' +
+          '<linearGradient id="tokyoSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0F172A"/><stop offset="55%" stop-color="#312E81"/><stop offset="100%" stop-color="#9D174D"/></linearGradient>' +
+        '</defs>' +
         '<rect width="600" height="160" fill="url(#tokyoSky)"/>' +
-        '<circle cx="95" cy="36" r="16" fill="#F4F4F5" opacity="0.9"/>' +
-        '<circle cx="190" cy="28" r="1.5" fill="#FFFFFF" opacity="0.8"/>' +
-        '<circle cx="260" cy="46" r="1.2" fill="#FFFFFF" opacity="0.7"/>' +
-        '<circle cx="420" cy="30" r="1.6" fill="#FFFFFF" opacity="0.8"/>' +
-        '<circle cx="510" cy="44" r="1.2" fill="#FFFFFF" opacity="0.6"/>' +
-        '<g fill="#27272A">' +
+        '<circle cx="95" cy="36" r="16" fill="#FEF08A" opacity="0.95"/>' +
+        '<circle cx="190" cy="28" r="1.5" fill="#FFFFFF" opacity="0.9"/>' +
+        '<circle cx="260" cy="46" r="1.3" fill="#FDE68A" opacity="0.8"/>' +
+        '<circle cx="420" cy="30" r="1.8" fill="#FFFFFF" opacity="0.9"/>' +
+        '<circle cx="510" cy="44" r="1.3" fill="#FDBA74" opacity="0.7"/>' +
+        '<g fill="#1E1B4B">' +
           '<rect x="40" y="88" width="44" height="72"/><rect x="92" y="102" width="32" height="58"/>' +
           '<rect x="134" y="74" width="38" height="86"/><rect x="200" y="96" width="34" height="64"/>' +
           '<rect x="370" y="90" width="40" height="70"/><rect x="420" y="72" width="46" height="88"/>' +
           '<rect x="476" y="98" width="38" height="62"/><rect x="524" y="84" width="44" height="76"/>' +
         '</g>' +
         '<g transform="translate(300,12)">' +
-          '<line x1="0" y1="0" x2="0" y2="28" stroke="#FFFFFF" stroke-width="2.5"/>' +
-          '<polygon points="-5,28 5,28 16,118 -16,118" fill="#E4E4E7" stroke="#18181B" stroke-width="1.5"/>' +
-          '<rect x="-13" y="74" width="26" height="7" fill="#18181B"/>' +
-          '<rect x="-9" y="48" width="18" height="5" fill="#18181B"/>' +
-          '<polygon points="-24,148 -14,118 14,118 24,148" fill="#F4F4F5" stroke="#18181B" stroke-width="1.5"/>' +
-          '<path d="M-12,148 Q0,130 12,148 Z" fill="#18181B"/>' +
+          '<line x1="0" y1="0" x2="0" y2="28" stroke="#FDE047" stroke-width="2.5"/>' +
+          '<polygon points="-5,28 5,28 16,118 -16,118" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.4"/>' +
+          '<rect x="-13" y="74" width="26" height="7" fill="#FFFFFF"/>' +
+          '<rect x="-9" y="48" width="18" height="5" fill="#FFFFFF"/>' +
+          '<polygon points="-24,148 -14,118 14,118 24,148" fill="#F97316" stroke="#FFFFFF" stroke-width="1.4"/>' +
+          '<path d="M-12,148 Q0,130 12,148 Z" fill="#FDE047"/>' +
         '</g>' +
         '<g transform="translate(465,104)">' +
-          '<rect x="0" y="16" width="58" height="34" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>' +
-          '<rect x="-4" y="10" width="66" height="8" fill="#18181B"/>' +
-          '<rect x="10" y="24" width="12" height="10" fill="#F4C150"/>' +
-          '<rect x="34" y="24" width="12" height="10" fill="#F4C150"/>' +
+          '<rect x="0" y="16" width="58" height="34" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>' +
+          '<rect x="-4" y="10" width="66" height="8" fill="#EA580C"/>' +
+          '<rect x="10" y="24" width="12" height="10" fill="#FBBF24"/>' +
+          '<rect x="34" y="24" width="12" height="10" fill="#FBBF24"/>' +
         '</g>' +
-        '<rect x="0" y="148" width="600" height="12" fill="#111111"/>' +
+        '<rect x="0" y="148" width="600" height="12" fill="#09090B"/>' +
       '</svg>';
 
     el.innerHTML =
-      '<div class="hud-status-bar">' +
-        '<span><span class="hud-dot"></span>MISSION: FUJI &amp; TOKYO</span>' +
-        '<span>SQUAD: 7</span>' +
-        '<span>STATUS: READY</span>' +
-      '</div>' +
-      buildTicketHtml({
-        dir: '去程', date: '12/30 (三)', group: '成員（BR108）',
-        fromCode: 'KHH', fromCity: '高雄', depTime: '07:00',
-        toCode: 'NRT', toCity: '成田 T1', arrTime: '11:25',
-        flightNo: 'BR108', airline: 'EVA AIR 長榮航空', alt: false
-      }) +
-      buildTicketHtml({
-        dir: '回程', date: '01/05 (二)', group: '成員（BR107）',
-        fromCode: 'NRT', fromCity: '成田 T1', depTime: '12:25',
-        toCode: 'KHH', toCity: '高雄', arrTime: '15:45',
-        flightNo: 'BR107', airline: 'EVA AIR 長榮航空', alt: false
-      }) +
-      buildTicketHtml({
-        dir: '去程', date: '12/30 (三)', group: '成員（TR866）',
-        fromCode: 'TPE', fromCity: '桃園', depTime: '',
-        toCode: 'NRT', toCity: '成田 T1', arrTime: '',
-        flightNo: 'TR866', airline: 'SCOOT 酷航', alt: true
-      }) +
-      buildTicketHtml({
-        dir: '回程', date: '01/05 (二)', group: '成員（TR867）',
-        fromCode: 'NRT', fromCity: '成田 T1', depTime: '',
-        toCode: 'TPE', toCity: '桃園', arrTime: '',
-        flightNo: 'TR867', airline: 'SCOOT 酷航', alt: true
-      }) +
       '<div class="villa-card scroll-reveal is-visible">' +
         '<div class="villa-banner">' +
           fujiVillaSvg +
@@ -1965,7 +1941,31 @@ document.addEventListener('DOMContentLoaded', function () {
           '<h3 class="hud-route" style="margin:0 0 12px;">T4U Shinjyuku</h3>' +
           '<a class="hud-map-btn" href="https://maps.app.goo.gl/4b3uCfoofyZ5Y2vF6?g_st=ic" target="_blank" rel="noopener">📍 開啟 Google Maps</a>' +
         '</div>' +
-      '</div>';
+      '</div>' +
+      buildTicketHtml({
+        dir: '去程', date: '12/30 (三)', group: 'BR108',
+        fromCode: 'KHH', fromCity: '高雄', depTime: '07:00',
+        toCode: 'NRT', toCity: '成田 T1', arrTime: '11:25',
+        flightNo: 'BR108', airline: 'EVA AIR 長榮航空', alt: false
+      }) +
+      buildTicketHtml({
+        dir: '回程', date: '01/05 (二)', group: 'BR107',
+        fromCode: 'NRT', fromCity: '成田 T1', depTime: '12:25',
+        toCode: 'KHH', toCity: '高雄', arrTime: '15:45',
+        flightNo: 'BR107', airline: 'EVA AIR 長榮航空', alt: false
+      }) +
+      buildTicketHtml({
+        dir: '去程', date: '12/30 (三)', group: 'TR866',
+        fromCode: 'TPE', fromCity: '桃園', depTime: '',
+        toCode: 'NRT', toCity: '成田 T1', arrTime: '',
+        flightNo: 'TR866', airline: 'SCOOT 酷航', alt: true
+      }) +
+      buildTicketHtml({
+        dir: '回程', date: '01/05 (二)', group: 'TR867',
+        fromCode: 'NRT', fromCity: '成田 T1', depTime: '',
+        toCode: 'TPE', toCity: '桃園', arrTime: '',
+        flightNo: 'TR867', airline: 'SCOOT 酷航', alt: true
+      });
     if (activeTab === 'flights') initFlightScrollReveal();
   }
 
